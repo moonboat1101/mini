@@ -7,7 +7,7 @@ const collection = 'shizhi_users';
 const today = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
 const pick = items => items[crypto.randomInt(items.length)];
 const chance = (numerator, denominator) => crypto.randomInt(denominator) < numerator;
-const cardLimit = card => card.id.startsWith('2') ? 1 : card.rarity === 'rainbow' ? 7 : 6;
+const cardLimit = card => card.id.startsWith('2') ? 1 : 7;
 exports.main = async event => {
   if (!['get', 'claim', 'draw', 'exchange'].includes(event.action)) throw new Error('操作无效');
   if (event.action === 'claim' && event.source !== 'daily' && event.source !== 'ad' && event.source !== 'share') throw new Error('领取来源无效');
@@ -33,33 +33,26 @@ exports.main = async event => {
       const count = state.drawCount || 0;
       const introHit = !state.introWildcard && count < 3 && (count === 2 || chance(count === 0 ? 33 : 66, 100));
       const copiesOf = card => state.ownedIds.filter(ownedId => ownedId === card.id).length;
-      const eligible = rarity => catalog.filter(card => card.rarity === rarity && copiesOf(card) < 6);
-      let rarity = introHit || ((count >= 3 || state.introWildcard) && chance(1, 15)) ? 'rainbow' : (chance(1, 4) ? 'gold' : 'purple');
-      if (rarity !== 'rainbow' && eligible(rarity).length === 0) {
-        // 排除满额等级后，按原有等级权重重新选择；彩色池始终有万能卡。
-        const options = [
-          { rarity: 'rainbow', weight: 2 },
-          { rarity: 'gold', weight: 7 },
-          { rarity: 'purple', weight: 21 },
-        ].filter(option => option.rarity === 'rainbow' || eligible(option.rarity).length > 0);
-        let choice = crypto.randomInt(options.reduce((total, option) => total + option.weight, 0));
-        rarity = options.find(option => { choice -= option.weight; return choice < 0; }).rarity;
-      }
+      const rarity = introHit || ((count >= 3 || state.introWildcard) && chance(1, 15)) ? 'rainbow' : (chance(1, 4) ? 'gold' : 'purple');
+      // null 代表万能卡，其持有数量单独存储且没有上限。
       const pool = catalog.filter(c => c.rarity === rarity);
-      const owned = pool.filter(c => state.ownedIds.includes(c.id) && (rarity === 'rainbow' || copiesOf(c) < 6));
-      const missing = pool.filter(c => !state.ownedIds.includes(c.id));
-      const availableRainbow = rarity === 'rainbow' ? pool.filter(card => copiesOf(card) < cardLimit(card)) : [];
-      const duplicate = rarity !== 'rainbow' && owned.length > 0 && (!missing.length || chance(1, 5));
-      // 万能卡始终作为一个独立选项，与每张未满额的彩卡等概率。
-      const card = introHit ? null : rarity === 'rainbow' ? pick([...availableRainbow, null]) : pick(duplicate ? owned : missing);
+      if (rarity === 'rainbow') pool.push(null);
+      const isOwned = card => card ? copiesOf(card) > 0 : state.wildcards > 0;
+      const isAvailable = card => !card || copiesOf(card) < cardLimit(card);
+      const missing = pool.filter(card => !isOwned(card));
+      const owned = pool.filter(isOwned);
+      const duplicate = missing.length === 0 || (owned.length > 0 && chance(1, 5));
+      const preferred = (duplicate ? owned : missing).filter(isAvailable);
+      const available = pool.filter(isAvailable);
+      // 所选分组为空时使用另一组；整个等级均满额时仍从该等级抽取。
+      const card = introHit ? null : pick(preferred.length ? preferred : available.length ? available : pool);
       state.chances--; state.drawCount = count + 1;
       if (introHit) state.introWildcard = true;
       if (!card) { state.wildcards++; result = { wildcard: true }; }
       else {
         const copies = copiesOf(card);
         const limit = cardLimit(card);
-        if (copies >= limit) throw new Error('卡池配置异常');
-        state.ownedIds.push(card.id);
+        if (copies < limit) state.ownedIds.push(card.id);
         result = { card, duplicate: copies > 0 };
       }
     } else if (event.action === 'exchange') {

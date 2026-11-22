@@ -18,7 +18,7 @@ const rarityGroups = [
 
 const getCardImage = (card: Card) => ("artwork" in card && typeof card.artwork === "string" ? card.artwork : getCharacterCardImage(card.name));
 const hasCardArtwork = (card: Card) => ("artwork" in card && Boolean(card.artwork)) || Boolean(getCharacterArtwork(card.name));
-const cardLimit = (card: Card) => card.id.startsWith("2") ? 1 : card.rarity === "rainbow" ? 7 : 6;
+const cardLimit = (card: Card) => card.id.startsWith("2") ? 1 : 7;
 const hasPaddedArtwork = (card: Card) => card.name === "雷电将军" || (!card.id.startsWith("2") && getCardImage(card).startsWith("https://patchwiki.biligame.com/images/ys/"));
 
 function PreviewCardFace({ card, owned, className = "", onAnimationEnd }: { card: Card; owned: boolean; className?: string; onAnimationEnd?: () => void }) {
