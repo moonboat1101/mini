@@ -64,6 +64,6 @@ exports.main = async event => {
     const data = { _openid: OPENID, chances: state.chances, lastDaily: state.lastDaily, lastAd: state.lastAd, lastShare: state.lastShare || '', ownedIds: state.ownedIds, wildcards: state.wildcards, drawCount: state.drawCount, introWildcard: Boolean(state.introWildcard) };
     if (!exists) await ref.set({ data });
     else if (event.action !== 'get') await ref.update({ data });
-    return { state: data, result, today: today() };
+    return { state: data, result, today: today(), isAdmin: state.isAdmin === true };
   });
 };
