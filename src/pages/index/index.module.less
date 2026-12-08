@@ -8,7 +8,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 64px 36px 68px;
+  padding: 0 36px 68px;
   .moon-page-background();
 
   &::before {
@@ -21,22 +21,23 @@
 }
 
 .header {
-  position: relative;
-  z-index: 1;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
   width: 100%;
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 0 8px;
-  margin-bottom: 54px;
+  padding-left: 36px;
+  background: var(--color-bg-page);
 }
 
 .logoButton {
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   transition: transform 0.18s ease;
 
   &:active {
@@ -45,35 +46,19 @@
 }
 
 .avatar {
-  width: 96px;
-  height: 96px;
+  width: 48px;
+  height: 48px;
   border-radius: 9999px;
   object-fit: cover;
   border: 0;
   box-shadow: none;
 }
 
-.titleGroup {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 12px;
-}
-
 .brandCn {
-  font-size: 44px;
-  font-weight: 700;
+  font-size: @font-size-title;
+  font-weight: 400;
   line-height: 1.08;
   color: #222222;
-  text-shadow: none;
-}
-
-.brandEn {
-  margin-top: 0;
-  font-size: 44px;
-  line-height: 1.08;
-  color: #222222;
-  letter-spacing: 0.12em;
   text-shadow: none;
 }
 
@@ -278,7 +263,7 @@
 
 .primaryCard {
   min-height: 0;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1.55 / 1;
   padding: 22px;
   overflow: hidden;
 }
@@ -305,37 +290,11 @@
   transform: rotate(-6deg);
 }
 
-.primaryCard .featureArtwork {
-  top: 8px;
-  right: -6px;
-  bottom: auto;
-  width: 50%;
-  height: 100%;
-  border-radius: 0;
-  object-fit: contain;
-  object-position: right bottom;
-  opacity: .9;
-  box-shadow: none;
-  transform: rotate(10deg);
-  transform-origin: right center;
-}
-
 .primaryCard::before {
   display: none;
 }
 
-.primaryCard .gachaFeatureArtwork {
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 1;
-  transform: none;
-}
-
-.primaryCard .cardExchangeFeatureArtwork {
+.wideCard .featureArtwork.cardExchangeFeatureArtwork {
   top: 0;
   right: 0;
   bottom: auto;
@@ -449,11 +408,7 @@
   width: 100%;
 }
 
-.container { padding-top: 52px; }
-.header { margin-bottom: 48px; }
-.avatar { border: 0; box-shadow: none; }
 .brandCn { color: var(--color-text-primary); }
-.brandEn { color: var(--color-text-primary); font-size: 44px; font-weight: 700; letter-spacing: .06em; }
 .cardSections { gap: 32px; }
 .card { background: #ffffff; box-shadow: 0 -2px 8px rgba(34, 34, 34, .04), 0 6px 18px rgba(34, 34, 34, .12); border-radius: 30px; }
 .cardTitle { color: #222222; }
@@ -467,11 +422,7 @@
 .aboutBannerIcon { border: 0; background: var(--color-bg-card-soft); }
 .aboutBannerTitle { color: var(--color-text-secondary); font-weight: 500; }
 .featureBackdrop { background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, .96) 32%, rgba(255, 255, 255, .4) 75%, rgba(255, 255, 255, .22) 100%); }
+.cardExchangeBackdrop { background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .96) 20%, rgba(255, 255, 255, .55) 38%, rgba(255, 255, 255, 0) 58%); }
 .fixedBackgroundCard .cardTitle { color: #222222; }
 .fixedBackgroundCard .featureHint { color: var(--color-text-secondary); }
-
-.shizhiCard { aspect-ratio: 2 / .75; padding: 22px; }
-
-
-.shizhiCard .featureBackground { opacity: 1; }
-.shizhiCard .featureBackdrop { background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, .96) 24%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, 0) 68%); }
+.primaryCard .featureBackground { opacity: 1; }

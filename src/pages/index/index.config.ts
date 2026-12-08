@@ -1,5 +1,5 @@
 export default {
-  navigationBarTitleText: "",
+  navigationStyle: "custom",
   navigationBarBackgroundColor: "#FFFFFF",
   navigationBarTextStyle: "black",
   enableShareAppMessage: true,

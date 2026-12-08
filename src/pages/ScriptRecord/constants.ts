@@ -286,7 +286,7 @@ export const scriptGames: ScriptGame[] = [
   {
     name: "安美纳斯DE死亡推想",
     time: "2026.1",
-    dm: "惊奇侦探-A.",
+    dm: "惊奇侦探-迦迦",
     desc: '记忆，像是从另一个世界倾倒而来的海水，等到风平浪静，"我们"便看到了水面中浮现着的"我们"的模样。这便是安美纳斯，这便是"我们"，一切的始源。被大雾包裹的季之馆，凶手和死者到底身在何处？布满探测装置的矩形馆，究竟如何打开别人已经关闭的房门？排布奇特的阴阳馆，是谁借由他人的城墙，铸造自己的壁垒？现代中式推理新本格，长逻辑链设定推理。',
     score: 10,
     img: "https://kimi-web-img.moonshot.cn/img/80larpnew-1251545914.cos.ap-guangzhou.myqcloud.com/87b1e33fc8498f57f5031a11712b65af8269721b.jpg",

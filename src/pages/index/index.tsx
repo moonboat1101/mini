@@ -10,10 +10,14 @@ const REPO_URL = "https://github.com/moonboat1101/moonboat-mini";
 const PROFILE_SMALL = "/assets/profile_small.jpg";
 const SCRIPT_RECORD_HERO =
   "https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEaEnhqkZt-maeNLw-MbRC7GTcieiemvwACMSEAAmiKkVQEP-RhE-beCz0E.png";
-const GACHA_RECORD_HERO = "https://img.remit.ee/i/VLKwKe6kgCCD";
-const CARD_EXCHANGE_HERO = "https://img.remit.ee/i/Nwt54gYGpSao";
+const CARD_EXCHANGE_HERO = "https://img.remit.ee/i/nYe2K8jnvSTB";
 export default function Index() {
   const [adFailed, setAdFailed] = useState(false);
+  const systemInfo = Taro.getSystemInfoSync();
+  const menuButton = process.env.TARO_ENV === "weapp" ? Taro.getMenuButtonBoundingClientRect() : null;
+  const navTop = menuButton?.top || systemInfo.statusBarHeight || 0;
+  const navHeight = menuButton?.height || 32;
+  const headerHeight = navTop + navHeight + (navTop - (systemInfo.statusBarHeight || 0));
   usePageShare({
     title: "月舟",
     path: "/pages/index/index",
@@ -28,7 +32,7 @@ export default function Index() {
     {
       title: "抽卡记录",
       subtitle: "· 统计\n· 分析\n· 本地缓存",
-      heroImage: GACHA_RECORD_HERO,
+      backgroundImage: "https://img.remit.ee/i/RFDpKaRGNxLJ",
       url: "/pages/Genshin/index",
     },
     {
@@ -57,9 +61,9 @@ export default function Index() {
       url: "/pages/About/index",
     },
   ];
-  const primaryCards = cards.slice(0, 2);
   const wideCards = cards.slice(2, 3);
-  const shizhiCard = { title: "拾枝", backgroundImage: "https://img.remit.ee/i/DYXXbX99ju7W", subtitle: "· 集原神卡\n· 集原魔卡", url: "/pages/Shizhi/index" };
+  const shizhiCard = { title: "拾枝", backgroundImage: "https://img.remit.ee/i/ulkfVlsX5JZh", subtitle: "· 集原神卡\n· 集原魔卡", url: "/pages/Shizhi/index" };
+  const primaryCards = [shizhiCard, cards[1]];
   const funCards = cards.slice(3, 6);
   const aboutCard = cards[6];
 
@@ -92,19 +96,19 @@ export default function Index() {
       className={`${styles.card} ${
         variant === "primary"
           ? styles.primaryCard
-          : i.title === "拾枝" ? styles.shizhiCard : styles.wideCard
+          : styles.wideCard
       } ${backgroundImage ? styles.fixedBackgroundCard : ""}`}
       onClick={() => handleCardClick(i)}
     >
       <>
         {backgroundImage ? <>
           <Image className={styles.featureBackground} src={backgroundImage} mode="aspectFill" />
-          <View className={styles.featureBackdrop} />
-        </> : heroImage ? <Image
-          className={`${styles.featureArtwork} ${i.title === "抽卡记录" ? styles.gachaFeatureArtwork : ""} ${i.title === "月谕圣牌" ? styles.cardExchangeFeatureArtwork : ""}`}
+          {variant === "wide" ? <View className={styles.featureBackdrop} /> : null}
+        </> : heroImage ? <><Image
+          className={`${styles.featureArtwork} ${styles.cardExchangeFeatureArtwork}`}
           src={heroImage}
-          mode={variant === "primary" ? "aspectFit" : "aspectFill"}
-        /> : null}
+          mode="aspectFill"
+        />{i.title === "月谕圣牌" ? <View className={`${styles.featureBackdrop} ${styles.cardExchangeBackdrop}`} /> : null}</> : null}
         <View className={styles.featureCopy}>
           <Text className={styles.cardTitle}>{i.title}</Text>
           <Text className={styles.featureHint}>{"subtitle" in i ? i.subtitle : ""}</Text>
@@ -144,26 +148,22 @@ export default function Index() {
 
   const renderHomeContent = () => (
     <>
-      <View className={styles.header}>
+      <View className={styles.header} style={{ height: `${headerHeight}px`, paddingTop: `${navTop}px`, paddingBottom: `${headerHeight - navTop - navHeight}px` }}>
         <View
           className={styles.logoButton}
           onClick={handleLogoClick}
         >
           <Image src={PROFILE_SMALL} className={styles.avatar} />
-          <View className={styles.titleGroup}>
-            <Text className={styles.brandCn}>月舟</Text>
-            <Text className={styles.brandEn}>moonboat</Text>
-          </View>
+          <Text className={styles.brandCn}>月舟</Text>
         </View>
       </View>
 
-      <View className={styles.cardSections}>
+      <View className={styles.cardSections} style={{ paddingTop: `${headerHeight + 16}px` }}>
+        <View className={`${styles.cardList} ${styles.wideCardList}`}>
+          {renderCard(cards[0], "wide")}
+        </View>
         <View className={`${styles.cardList} ${styles.primaryCardList}`}>
           {primaryCards.map((card) => renderCard(card, "primary"))}
-        </View>
-
-        <View className={`${styles.cardList} ${styles.wideCardList}`}>
-          {renderCard(shizhiCard, "wide")}
         </View>
 
         <View className={`${styles.cardList} ${styles.wideCardList}`}>
