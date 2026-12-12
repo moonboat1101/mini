@@ -212,6 +212,11 @@
     object-fit: contain;
   }
 
+  .modalBackdrop {
+    position: absolute;
+    inset: 0;
+  }
+
   .modalPanel {
     opacity: 0;
     transform-origin: center;
@@ -224,9 +229,8 @@
     border-radius: @radius-md;
     border: 0;
     box-shadow: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     box-sizing: border-box;
   }
@@ -236,7 +240,7 @@
   }
 
   .modalHeader {
-    grid-row: 1;
+    flex-shrink: 0;
     min-width: 0;
     background: #ffffff;
   }
@@ -387,12 +391,12 @@
   }
 
   .modalBody {
-    grid-row: 2;
     min-width: 0;
-    min-height: 120px;
+    min-height: 0;
     padding: 16px 20px 24px;
     box-sizing: border-box;
-    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #ffffff;
   }
 
@@ -415,24 +419,64 @@
     background: #806943;
   }
 
-  .modalSynopsis {
+  .paragraph {
     display: block;
+    text-indent: 2em;
     font-size: @font-size-body;
     line-height: 1.65;
     color: var(--color-text-secondary);
     white-space: pre-wrap;
+  }
+
+  .plotToggle {
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+
+  .plotPrompt,
+  .plotContent {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 240ms ease-in-out, opacity 180ms ease, visibility 180ms;
+  }
+
+  .plotClip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .plotContent,
+  .plotOpen .plotPrompt {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .plotOpen .plotContent {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .plotBox {
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--color-bg-card-soft);
+  }
+
+  .plotHint {
+    display: block;
+    text-align: center;
+    font-size: @font-size-body;
+    color: var(--color-text-secondary);
   }
 
   .modalNoteBlock {
     margin-top: 24px;
   }
 
-  .modalNoteText {
-    display: block;
-    font-size: @font-size-body;
-    line-height: 1.65;
-    color: var(--color-text-secondary);
-    white-space: pre-wrap;
+  .paragraph + .paragraph {
+    margin-top: 8px;
   }
 }
 

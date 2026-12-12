@@ -1,19 +1,18 @@
-import { View, Text, Image, ScrollView } from "@tarojs/components";
-import Taro, { useDidShow } from "@tarojs/taro";
+import { View, Text, Image } from "@tarojs/components";
+import Taro from "@tarojs/taro";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { PLAYER_PIC } from "./constants";
 import {
-  loadScriptRecordData,
-  type PlayedScriptRecord,
-  type WishlistRecord,
-} from "./data";
+  PLAYER_PIC,
+  scriptGames,
+  wishlist,
+  type ScriptGame,
+  type WishlistGame,
+} from "./constants";
 import { usePageShare } from "../../hooks/usePageShare";
 
 import styles from "./index.module.less";
 import SlidingNavigation from "../../components/SlidingNavigation";
 
-const MODAL_PANEL_ID = "script-record-modal-panel";
-const MODAL_HEADER_ID = "script-record-modal-header";
 const DM_VALUE_ID = "script-record-dm-value";
 const DM_PROBE_ID = "script-record-dm-probe";
 
@@ -110,61 +109,57 @@ function CardPlayersRow({ players }: { players: string[] }) {
   );
 }
 
-function measureModalScrollBodyPx(): Promise<number | undefined> {
-  return new Promise((resolve) => {
-    if (
-      (process.env.TARO_ENV as string) === "h5" &&
-      typeof document !== "undefined"
-    ) {
-      const panel = document.getElementById(MODAL_PANEL_ID);
-      const header = document.getElementById(MODAL_HEADER_ID);
-      if (panel && header) {
-        resolve(
-          Math.max(80, Math.floor(panel.clientHeight - header.clientHeight)),
-        );
-        return;
-      }
-      resolve(undefined);
-      return;
-    }
+function Paragraphs({ text }: { text: string }) {
+  return (
+    <View>
+      {text.trim().split(/\s*\n\s*/).map((paragraph, index) => (
+        <Text className={styles.paragraph} key={index}>{paragraph}</Text>
+      ))}
+    </View>
+  );
+}
 
-    const q = Taro.createSelectorQuery();
-    q.select(`#${MODAL_PANEL_ID}`).boundingClientRect();
-    q.select(`#${MODAL_HEADER_ID}`).boundingClientRect();
-    q.exec((res) => {
-      if (!Array.isArray(res) || res.length < 2) {
-        resolve(undefined);
-        return;
-      }
-      const panel = res[0] as { height?: number };
-      const header = res[1] as { height?: number };
-      if (
-        typeof panel?.height === "number" &&
-        typeof header?.height === "number"
-      ) {
-        resolve(Math.max(80, Math.floor(panel.height - header.height)));
-        return;
-      }
-      resolve(undefined);
-    });
-  });
+function PlotBox({ plot }: { plot: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View className={styles.modalNoteBlock}>
+      <View className={styles.modalSectionTitle}>
+        <View className={styles.sectionTitleBar} />
+        <Text>剧情</Text>
+      </View>
+      <View
+        className={`${styles.plotToggle} ${open ? styles.plotOpen : ""}`}
+        hoverClass="none"
+        onClick={() => setOpen(value => !value)}
+      >
+        <View className={styles.plotPrompt}>
+          <View className={styles.plotClip}>
+            <View className={styles.plotBox}>
+              <Text className={styles.plotHint}>点击查看剧透内容</Text>
+            </View>
+          </View>
+        </View>
+        <View className={styles.plotContent}>
+          <View className={styles.plotClip}>
+            <Paragraphs text={plot} />
+          </View>
+        </View>
+      </View>
+    </View>
+  );
 }
 
 type FilterType = "time" | "rating" | "wishlist";
-type ScriptRecordNav = FilterType;
+type ScriptListItem = ScriptGame | WishlistGame;
 
-type ScriptRecordItem = PlayedScriptRecord & { type: "played" };
-type WishlistItem = WishlistRecord & { type: "wishlist" };
+const byTime = [...scriptGames].sort((a, b) => {
+  const [yearA, monthA] = a.time.split(".").map(Number);
+  const [yearB, monthB] = b.time.split(".").map(Number);
+  return yearB - yearA || monthB - monthA;
+});
+const byRating = [...byTime].sort((a, b) => b.score - a.score);
+const lists = { time: byTime, rating: byRating, wishlist };
 
-type ScriptListItem = ScriptRecordItem | WishlistItem;
-
-
-const parsePlayTime = (time: string) => {
-  const [yearStr, monthStr] = time.split(".");
-  const year = Number(yearStr) || 0;
-  const month = Number(monthStr) || 0;
-  return year * 12 + month;
-};
 
 export default function ScriptRecord() {
   usePageShare({
@@ -174,24 +169,14 @@ export default function ScriptRecord() {
   });
 
   const [filterType, setFilterType] = useState<FilterType>("time");
-  const [activeNav, setActiveNav] = useState<ScriptRecordNav>("time");
   const [activeItem, setActiveItem] = useState<ScriptListItem | null>(null);
   const [coverPreviewOpen, setCoverPreviewOpen] = useState(false);
-  const [fullWidthDmItemId, setFullWidthDmItemId] = useState<string | null>(null);
-  const [measuredDmItemId, setMeasuredDmItemId] = useState<string | null>(null);
-  const dmFullWidth = Boolean(activeItem && fullWidthDmItemId === activeItem.id);
-  const dmLayoutReady = activeItem?.type !== "played" || !activeItem.dm?.trim()
-    || measuredDmItemId === activeItem.id;
-  const [modalScrollBodyPx, setModalScrollBodyPx] = useState<
-    number | undefined
-  >(undefined);
-  const [recordData, setRecordData] = useState(loadScriptRecordData);
-  useDidShow(() => {
-    setRecordData(loadScriptRecordData());
-  });
+  const [dmFullWidth, setDmFullWidth] = useState<boolean | null>(null);
+  const dmLayoutReady = !activeItem || !("time" in activeItem)
+    || !activeItem.dm?.trim() || dmFullWidth !== null;
 
   useLayoutEffect(() => {
-    if (activeItem?.type !== "played" || !activeItem.dm?.trim()) return;
+    if (!activeItem || !("time" in activeItem) || !activeItem.dm?.trim()) return;
     let cancelled = false;
     Taro.nextTick(() => {
       if (cancelled) return;
@@ -204,40 +189,11 @@ export default function ScriptRecord() {
         const natural = results?.[1] as { width?: number } | null;
         const needsFullWidth = available?.width == null || natural?.width == null
           || natural.width > available.width;
-        setFullWidthDmItemId(needsFullWidth ? activeItem.id : null);
-        setMeasuredDmItemId(activeItem.id);
+        setDmFullWidth(needsFullWidth);
       });
     });
     return () => { cancelled = true; };
   }, [activeItem]);
-
-  useLayoutEffect(() => {
-    if (!activeItem) {
-      setModalScrollBodyPx(undefined);
-      return;
-    }
-    if (!dmLayoutReady) return;
-
-    let cancelled = false;
-    let hasSet = false;
-    const run = () => {
-      if (hasSet) return;
-      measureModalScrollBodyPx().then((px) => {
-        if (!cancelled && px != null && !hasSet) {
-          hasSet = true;
-          setModalScrollBodyPx(px);
-        }
-      });
-    };
-
-    Taro.nextTick(run);
-    const t1 = setTimeout(run, 32);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(t1);
-    };
-  }, [activeItem, dmFullWidth, dmLayoutReady]);
 
   useEffect(() => {
     if (!activeItem) return;
@@ -255,38 +211,10 @@ export default function ScriptRecord() {
     };
   }, [activeItem]);
 
-  const scriptList: ScriptRecordItem[] = recordData.played.map((item) => ({
-    ...item,
-    type: "played",
-  }));
-  const wishlistItems: WishlistItem[] = recordData.wishlist.map((item) => ({
-    ...item,
-    type: "wishlist",
-  }));
-  const sortedList = [...scriptList].sort((a, b) => {
-    if (filterType === "time") {
-      return parsePlayTime(b.time) - parsePlayTime(a.time);
-    }
-
-    const ratingDiff = (b.score || 0) - (a.score || 0);
-    if (ratingDiff !== 0) {
-      return ratingDiff;
-    }
-
-    return parsePlayTime(b.time) - parsePlayTime(a.time);
-  });
-
-  const visibleList: ScriptListItem[] =
-    filterType === "wishlist" ? wishlistItems : sortedList;
-
-  const selectListTab = (nextTab: FilterType) => {
-    setActiveNav(nextTab);
-    setFilterType(nextTab);
-    setRecordData(loadScriptRecordData());
-  };
+  const visibleList: ScriptListItem[] = lists[filterType];
 
   const renderCardMeta = (item: ScriptListItem) => {
-    if (item.type === "wishlist") {
+    if ("duration" in item) {
       return (
         <>
           {item.duration ? (
@@ -315,10 +243,11 @@ export default function ScriptRecord() {
   };
 
   const renderModalMeta = (item: ScriptListItem) => {
-    const meta = item.type === "wishlist"
+    const meta = "duration" in item
       ? [
           { label: "人数", value: item.people ? `${item.people}人` : "" },
           { label: "时长", value: item.duration ? `${Math.ceil(item.duration)}h` : "待补充" },
+          { label: "类型", value: item.genre?.trim() || "" },
         ]
       : [
           { label: "时间", value: item.time?.trim() || "" },
@@ -359,12 +288,10 @@ export default function ScriptRecord() {
 
   const renderScriptCard = (item: ScriptListItem) => (
     <View
-      key={item.id}
+      key={item.name}
       className={styles.card}
       onClick={() => {
-        setFullWidthDmItemId(null);
-        setMeasuredDmItemId(null);
-        setModalScrollBodyPx(undefined);
+        setDmFullWidth(null);
         setCoverPreviewOpen(false);
         setActiveItem(item);
       }}
@@ -377,13 +304,13 @@ export default function ScriptRecord() {
           <View className={styles.cardHeaderRight}>{renderCardMeta(item)}</View>
         </View>
 
-        {item.type === "played" && item.players?.length ? (
+        {"time" in item && item.players?.length ? (
           <CardPlayersRow players={item.players} />
         ) : null}
 
         <Text
           className={`${styles.description} ${
-            item.type === "played" && item.players?.length
+            "time" in item && item.players?.length
               ? styles.descriptionPreview
               : styles.descriptionPreviewFull
           }`}
@@ -402,34 +329,33 @@ export default function ScriptRecord() {
 
       <SlidingNavigation
         className={styles.bottomNavigation}
-        value={activeNav}
+        value={filterType}
         items={[
           { value: "time", label: "按时间" },
           { value: "rating", label: "按评分" },
           { value: "wishlist", label: "愿望单" },
         ]}
-        onChange={(value) => selectListTab(value as FilterType)}
+        onChange={(value) => setFilterType(value as FilterType)}
       />
 
       {activeItem && (
         <View
           className={styles.modalMask}
-          catchMove
           onClick={() => setActiveItem(null)}
         >
+          <View className={styles.modalBackdrop} catchMove />
           <View
-            id={MODAL_PANEL_ID}
-            className={`${styles.modalPanel} ${dmLayoutReady && modalScrollBodyPx != null ? styles.modalPanelOpening : ""}`}
+            className={`${styles.modalPanel} ${dmLayoutReady ? styles.modalPanelOpening : ""}`}
             onClick={(e) => e.stopPropagation()}
           >
-            <View id={MODAL_HEADER_ID} className={styles.modalHeader} catchMove>
+            <View className={styles.modalHeader} catchMove>
               <View className={styles.modalTop}>
                 {activeItem.img ? (
                   <Image className={styles.modalCover} src={activeItem.img} onClick={() => setCoverPreviewOpen(true)} />
                 ) : <View className={styles.modalCover} />}
                 <View className={styles.modalTopMeta}>
                   <Text className={styles.modalTitle}>{activeItem.name?.trim() || "未命名剧本"}</Text>
-                  {activeItem.type === "played" && activeItem.players?.length ? (
+                  {"time" in activeItem && activeItem.players?.length ? (
                     <ModalPlayersRow players={activeItem.players} />
                   ) : null}
                   {renderModalMeta(activeItem)}
@@ -437,27 +363,20 @@ export default function ScriptRecord() {
               </View>
             </View>
 
-            <ScrollView
-              scrollY
-              className={styles.modalBody}
-              style={
-                modalScrollBodyPx != null
-                  ? { height: `${modalScrollBodyPx}px` }
-                  : undefined
-              }
-            >
+            <View className={styles.modalBody}>
               <View className={styles.modalSectionTitle}><View className={styles.sectionTitleBar} /><Text>简介</Text></View>
-              <Text className={styles.modalSynopsis}>{activeItem.desc?.trim() || "暂无简介"}</Text>
+              <Paragraphs text={activeItem.desc?.trim() || "暂无简介"} />
 
-              {activeItem.type === "played" && activeItem.comment?.trim() ? (
+              {"time" in activeItem && activeItem.comment?.trim() ? (
                 <View className={styles.modalNoteBlock}>
                   <View className={styles.modalSectionTitle}><View className={styles.sectionTitleBar} /><Text>备注</Text></View>
-                  <Text className={styles.modalNoteText}>
-                    {activeItem.comment.trim()}
-                  </Text>
+                  <Paragraphs text={activeItem.comment} />
                 </View>
               ) : null}
-            </ScrollView>
+              {"time" in activeItem && activeItem.plot?.trim() ? (
+                <PlotBox plot={activeItem.plot} />
+              ) : null}
+            </View>
           </View>
         </View>
       )}
