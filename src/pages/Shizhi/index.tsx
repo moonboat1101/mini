@@ -162,10 +162,10 @@ export default function Shizhi() {
         video = Taro.createRewardedVideoAd({ adUnitId: "adunit-d55d9de2626e2508" });
         videoRef.current = video;
         video.onError((reason) => { console.warn("拾枝激励广告错误", reason); });
-        video.onClose(async (result) => {
+        video.onClose(async (adResult) => {
           if (!adLock.current) return;
           Taro.hideLoading();
-          if (!result?.isEnded) { Taro.showToast({ title: "完整观看后才能领取", icon: "none" }); finish(); return; }
+          if (!adResult?.isEnded) { Taro.showToast({ title: "完整观看后才能领取", icon: "none" }); finish(); return; }
           try { await claimAdRef.current(); } finally { finish(); }
         });
       }
@@ -195,7 +195,21 @@ export default function Shizhi() {
         <View className={styles.previewAction}>{displayedWildcards > 0 && (state?.ownedIds.filter((id) => id === previewCard.id).length ?? 0) < cardLimit(previewCard) && <Button className={styles.exchange} disabled={busy || adBusy || !!error} onClick={() => call({ action: "exchange", cardId: previewCard.id })}>万能卡兑换</Button>}</View>
       </View>
     </View>}
-    <SlidingNavigation className={styles.navigation} items={[{ value: "draw", label: "拾枝" }, { value: "mine", label: "我的" }, ...(isAdmin ? [{ value: "leaderboard", label: "排行榜" }] : [])]} value={tab} onChange={(value) => { Taro.pageScrollTo({ scrollTop: 0, duration: 0 }); setTab(value); if (value === "leaderboard") void loadLeaderboard(); }} />
+    <SlidingNavigation
+      key={isAdmin ? "withLeaderboard" : "standard"}
+      className={isAdmin ? `${styles.navigation} ${styles.navigationWithLeaderboard}` : styles.navigation}
+      items={[
+        { value: "draw", label: "拾枝" },
+        { value: "mine", label: "我的" },
+        ...(isAdmin ? [{ value: "leaderboard", label: "排行榜" }] : []),
+      ]}
+      value={tab}
+      onChange={(value) => {
+        Taro.pageScrollTo({ scrollTop: 0, duration: 0 });
+        setTab(value);
+        if (value === "leaderboard") void loadLeaderboard();
+      }}
+    />
   </View>;
 }
 

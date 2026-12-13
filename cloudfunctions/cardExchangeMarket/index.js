@@ -5,11 +5,11 @@ const db = cloud.database();
 const users = db.collection("users");
 const MARKET_WINDOW_DAYS = 32;
 
-const getServerType = (uid) => {
-  const value = String(uid || "").trim();
-  if (/^[1-4]\d{8}$/.test(value)) return "official";
-  if (/^5\d{8}$/.test(value)) return "bilibili";
-  return "overseas";
+const SERVER_UID_PATTERNS = {
+  official: "^[1-4][0-9]{8}$",
+  bilibili: "^5[0-9]{8}$",
+  // 外服包含其余九位 UID 和所有十位 UID。
+  overseas: "^([06-9][0-9]{8}|[0-9]{10})$",
 };
 
 /** 返回近 32 天更新过的已发布资料；服务器仅在查询时由 UID 计算，不写入数据库。 */
@@ -47,40 +47,16 @@ exports.main = async (event = {}) => {
   if (ownedFilterIds.length) query.wantedIds = _.in(ownedFilterIds);
   if (wantedFilterIds.length) query.ownedIds = _.in(wantedFilterIds);
 
-  if (serverFilter === "all") {
-    const result = await users.where(query)
-      .orderBy("updatedAt", "desc")
-      .skip(page * pageSize)
-      .limit(pageSize)
-      .get();
-    const profiles = result.data || [];
-    return { profiles, hasMore: profiles.length === pageSize };
+  if (serverFilter !== "all") {
+    query.uid = db.RegExp({ regexp: SERVER_UID_PATTERNS[serverFilter] });
   }
 
-  // 数据库不保存服务器字段，因此在云函数内逐页按 UID 计算，并按“筛选后”的结果分页。
-  const targetOffset = page * pageSize;
-  const matched = [];
-  let skipped = 0;
-  let sourceOffset = 0;
-  let sourceHasMore = true;
-  while (sourceHasMore && matched.length < pageSize + 1) {
-    const result = await users.where(query)
-      .orderBy("updatedAt", "desc")
-      .skip(sourceOffset)
-      .limit(pageSize)
-      .get();
-    const sourceProfiles = result.data || [];
-    sourceOffset += sourceProfiles.length;
-    sourceHasMore = sourceProfiles.length === pageSize;
-    for (const profile of sourceProfiles) {
-      if (getServerType(profile.uid) !== serverFilter) continue;
-      if (skipped < targetOffset) {
-        skipped += 1;
-        continue;
-      }
-      matched.push(profile);
-      if (matched.length === pageSize + 1) break;
-    }
-  }
-  return { profiles: matched.slice(0, pageSize), hasMore: matched.length > pageSize };
+  // 多取一条判断是否还有下一页，避免末页刚好满页时多发一次请求。
+  const result = await users.where(query)
+    .orderBy("updatedAt", "desc")
+    .skip(page * pageSize)
+    .limit(pageSize + 1)
+    .get();
+  const profiles = result.data || [];
+  return { profiles: profiles.slice(0, pageSize), hasMore: profiles.length > pageSize };
 };

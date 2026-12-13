@@ -1,12 +1,19 @@
 import { AdCustom, Button, Canvas, Input, Switch, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
-import { claimMembershipReward } from "../../services/cardExchangeCloud";
 import { cardCatalog } from "../CardExchangeMarket/mockData";
 import CardTile from "../CardExchangeMarket/components/CardTile";
 import MembershipTag from "../CardExchangeMarket/components/MembershipTag";
 import { getCardExchangeProfile, saveCardExchangeProfile } from "../CardExchangeMarket/profileStore";
-import { cacheCardExchangeLogin, CloudCardExchangeProfile, getCachedCardExchangeProfile, getCardExchangeLoginCache, loginCardExchangeUser, saveMyCardExchangeProfile } from "../../services/cardExchangeCloud";
+import {
+  type CloudCardExchangeProfile,
+  cacheCardExchangeLogin,
+  claimMembershipReward,
+  getCachedCardExchangeProfile,
+  getCardExchangeLoginCache,
+  loginCardExchangeUser,
+  saveMyCardExchangeProfile,
+} from "../../services/cardExchangeCloud";
 import { drawCardExchangePoster } from "../../utils/drawCardExchangePoster";
 import styles from "./index.module.less";
 

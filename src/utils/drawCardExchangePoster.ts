@@ -12,23 +12,16 @@ const TAG_HEIGHT = 34 * TAG_SCALE;
 const TAG_RADIUS = 12 * TAG_SCALE;
 const QR_CODE = "/assets/mini-program-code.jpg";
 
-type CanvasNode = {
-  width: number;
-  height: number;
-  createImage: () => { src: string; onload: (() => void) | null; onerror: (() => void) | null };
-  getContext: (type: "2d") => CanvasRenderingContext2D;
-};
-
 export type CardExchangePosterData = { uid: string; contactA: string; contactB: string; activeTime: string; ownedCards: CardCatalogItem[]; wantedCards: CardCatalogItem[] };
 
-const getCanvas = (id: string) => new Promise<CanvasNode>((resolve, reject) => {
+const getCanvas = (id: string) => new Promise<Taro.Canvas>((resolve, reject) => {
   Taro.createSelectorQuery().select(`#${id}`).fields({ node: true }, (result) => {
-    const canvas = (result as { node?: CanvasNode })?.node;
+    const canvas = (result as { node?: Taro.Canvas })?.node;
     if (canvas) resolve(canvas); else reject(new Error("canvas unavailable"));
   }).exec();
 });
 
-const loadImage = (canvas: CanvasNode, src: string) => new Promise<ReturnType<CanvasNode["createImage"]>>((resolve, reject) => {
+const loadImage = (canvas: Taro.Canvas, src: string) => new Promise<Taro.Image>((resolve, reject) => {
   const image = canvas.createImage();
   image.onload = () => resolve(image);
   image.onerror = () => reject(new Error(`image unavailable: ${src}`));
@@ -43,7 +36,7 @@ const drawBoldText = (context: CanvasRenderingContext2D, text: string, x: number
 const serverInfo = (uid: string) => /^[1-4]\d{8}$/.test(uid) ? { label: "官服", color: "#936a29", background: "#f5ead2" } : /^5\d{8}$/.test(uid) ? { label: "B服", color: "#9b4a67", background: "#f8dce5" } : { label: "外服", color: "#70528e", background: "#e8def4" };
 const section = (context: CanvasRenderingContext2D, text: string, y: number) => { context.fillStyle = "#806943"; roundedRect(context, CONTENT_X, y - 10, 4, 14, 2); context.fill(); drawText(context, text, CONTENT_X + 9, y + 2, 14, "#806943", 800); };
 
-const drawGrid = (context: CanvasRenderingContext2D, cards: CardCatalogItem[], y: number, images: Map<string, ReturnType<CanvasNode["createImage"]>>) => {
+const drawGrid = (context: CanvasRenderingContext2D, cards: CardCatalogItem[], y: number, images: Map<string, Taro.Image>) => {
   const gap = 8; const columns = 8; const width = (CONTENT_WIDTH - gap * (columns - 1)) / columns; const imageHeight = width * 217 / 150; const rowHeight = imageHeight + 23;
   cards.forEach((card, index) => {
     const x = CONTENT_X + (index % columns) * (width + gap); const cardY = y + Math.floor(index / columns) * (rowHeight + gap); const image = images.get(card.id);
@@ -71,7 +64,7 @@ export const drawCardExchangePoster = async (canvasId: string, data: CardExchang
   const outputHeight = getPosterHeight(data);
   canvas.width = WIDTH * PIXEL_RATIO;
   canvas.height = outputHeight * PIXEL_RATIO;
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext("2d") as CanvasRenderingContext2D;
   context.scale(PIXEL_RATIO, PIXEL_RATIO);
   const cards = [...data.ownedCards, ...data.wantedCards];
   const loaded = await Promise.all(cards.map(async (card) => [card.id, await loadImage(canvas, card.image)] as const));
@@ -97,6 +90,6 @@ export const drawCardExchangePoster = async (canvasId: string, data: CardExchang
   section(context, "我多余", y); y = drawGrid(context, data.ownedCards, y + 14, images); const wantedY = y + 22; section(context, "我想要", wantedY); const bottom = drawGrid(context, data.wantedCards, wantedY + 14, images);
   const dividerY = bottom + 12; context.strokeStyle = "#eeeeee"; context.lineWidth = 1; context.beginPath(); context.moveTo(CONTENT_X, dividerY); context.lineTo(CONTENT_X + CONTENT_WIDTH, dividerY); context.stroke();
   const footer = bottom + 24; drawText(context, "月舟 | 微信小程序", CONTENT_X, footer + 20, 14, "#222222", 700); drawText(context, "交换市场 · 稀有排行 · 角色关联", CONTENT_X, footer + 39, 10, "#777777"); context.drawImage(qrImage as unknown as CanvasImageSource, 288, footer, 48, 48);
-  const result = await Taro.canvasToTempFilePath({ canvas: canvas as unknown as Canvas, destWidth: WIDTH * PIXEL_RATIO, destHeight: outputHeight * PIXEL_RATIO, fileType: "png", quality: 1 });
+  const result = await Taro.canvasToTempFilePath({ canvas, destWidth: WIDTH * PIXEL_RATIO, destHeight: outputHeight * PIXEL_RATIO, fileType: "png", quality: 1 });
   return result.tempFilePath;
 };

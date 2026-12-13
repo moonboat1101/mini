@@ -490,8 +490,8 @@ export default function HanDou() {
               className={styles.input}
               value={input}
               {...keyboardFloating.inputKeyboardProps}
-              confirmType='done'
-              placeholder='输入四字成语'
+              confirmType="done"
+              placeholder="输入四字成语"
               onInput={(event) => handleInput(event.detail.value)}
               onConfirm={handlePrimaryAction}
             />

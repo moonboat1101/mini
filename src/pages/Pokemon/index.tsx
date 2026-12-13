@@ -35,8 +35,8 @@ export default function Pokemon() {
       <PokemonCard data={userAns} ans={ans} isQuestion />
 
       <View className={styles.pokemonHistory}>
-        {history?.map((i) => (
-          <PokemonCard data={i} ans={ans} />
+        {history.map((pokemon, attemptIndex) => (
+          <PokemonCard key={attemptIndex} data={pokemon} ans={ans} />
         ))}
       </View>
 

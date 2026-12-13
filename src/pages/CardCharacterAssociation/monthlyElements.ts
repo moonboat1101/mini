@@ -6,6 +6,7 @@ export const MONTHLY_THEATER_ELEMENTS: Readonly<Record<string, readonly ElementI
   "2026-10": ["hydro", "cryo", "anemo"],
   "2026-11": ["hydro", "electro", "geo"],
   "2026-12": ["hydro", "pyro", "geo"],
+  "2027-01": ["electro", "cryo", "anemo"],
 };
 
 export function getDefaultMonthlyElements(date = new Date()): ElementId[] {

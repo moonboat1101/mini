@@ -273,6 +273,8 @@ export default function Genshin() {
       const timer = setTimeout(fetchData, 500);
       return () => clearTimeout(timer);
     }
+    // 仅在抽卡请求参数变化时安排请求，避免其他状态更新重置计时器。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gachaParams]);
 
   return (

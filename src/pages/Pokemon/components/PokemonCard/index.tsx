@@ -61,6 +61,7 @@ const PokemonCard: React.FC<Props> = (props) => {
       <View className={styles.cardInfo}>
         {cardInfos.map((i) => (
           <View
+            key={i.key}
             className={`${styles.cardInfoItem} ${
               data?.[i?.key] === ans?.[i?.key] &&
               (data?.[i?.key] || data?.[i?.key] === false)

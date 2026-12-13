@@ -1,4 +1,4 @@
-import { AdCustom, Button, Image, Picker, Text, View } from "@tarojs/components";
+import { AdCustom, Button, Picker, Text, View } from "@tarojs/components";
 import Taro, { useReachBottom } from "@tarojs/taro";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { usePageShare } from "../../hooks/usePageShare";
@@ -9,10 +9,15 @@ import CardTile from "./components/CardTile";
 import MembershipTag from "./components/MembershipTag";
 import { cardCatalog, getCardById } from "./mockData";
 import { getCardExchangeProfile } from "./profileStore";
-import { CardExchangeServerFilter, CloudCardExchangeProfile, getPublishedCardExchangeProfilesPage } from "../../services/cardExchangeCloud";
+import {
+  type CardExchangeServerFilter,
+  type CloudCardExchangeProfile,
+  getMyCardExchangeProfile,
+  getPublishedCardExchangeProfilesPage,
+  hideCardExchangeProfile,
+} from "../../services/cardExchangeCloud";
 import styles from "./index.module.less";
 import SlidingNavigation from "../../components/SlidingNavigation";
-import { getMyCardExchangeProfile, hideCardExchangeProfile } from "../../services/cardExchangeCloud";
 
 type FilterTarget = "owned" | "wanted" | null;
 type MarketTab = "market" | "ranking" | "mine" | "association";
@@ -117,9 +122,11 @@ function MarketPanel() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [nextPage, setNextPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
-  const [ownedFilterIds, setOwnedFilterIds] = useState<string[]>(() => getCardExchangeProfile().ownedIds);
-  const [wantedFilterIds, setWantedFilterIds] = useState<string[]>(() => getCardExchangeProfile().wantedIds);
-  const [serverFilter, setServerFilter] = useState<ServerFilter>(() => getDefaultServerFilter(getCardExchangeProfile().uid));
+  // 切回市场时面板会重新挂载，按最新保存的资料初始化筛选条件。
+  const [initialProfile] = useState(getCardExchangeProfile);
+  const [ownedFilterIds, setOwnedFilterIds] = useState(initialProfile.ownedIds);
+  const [wantedFilterIds, setWantedFilterIds] = useState(initialProfile.wantedIds);
+  const [serverFilter, setServerFilter] = useState<ServerFilter>(() => getDefaultServerFilter(initialProfile.uid));
   const [filterTarget, setFilterTarget] = useState<FilterTarget>(null);
   const [filterPickerIds, setFilterPickerIds] = useState<string[]>([]);
   const [noticeIndex, setNoticeIndex] = useState(0);
@@ -207,15 +214,9 @@ function MarketPanel() {
   };
 
   useEffect(() => {
-    const profile = getCardExchangeProfile();
-    setOwnedFilterIds(profile.ownedIds);
-    setWantedFilterIds(profile.wantedIds);
-    setServerFilter(getDefaultServerFilter(profile.uid));
-    setPosts([]);
-    setNextPage(0);
-    setHasMore(true);
-    loadPage(0, true, profile.ownedIds, profile.wantedIds, getDefaultServerFilter(profile.uid));
-  // 面板每次切换时重新挂载，确保市场筛选与资料保持同步。
+    void loadPage(0, true);
+    // 挂载时只加载一次首页，后续筛选和翻页由交互事件触发。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useReachBottom(() => {

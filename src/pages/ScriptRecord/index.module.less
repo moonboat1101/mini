@@ -104,29 +104,37 @@
     color: var(--color-text-primary);
   }
 
-  @card-player-avatar-size: 40px;
+  @player-avatar-size: 40px;
 
-  .cardPlayersRow {
+  .cardPlayersRow,
+  .modalPlayersRow {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 10px;
-    margin-top: 0px;
+    margin-top: 0;
     min-width: 0;
   }
 
-  .cardPlayersAvatars {
+  .cardPlayersRow {
+    gap: 8px 10px;
+  }
+
+  .modalPlayersRow {
+    gap: 10px 12px;
+  }
+
+  .playersAvatars {
     display: flex;
     flex-direction: row;
     align-items: center;
     flex-shrink: 0;
   }
 
-  .cardPlayerAvatarWrap {
+  .playerAvatarWrap {
     position: relative;
-    width: @card-player-avatar-size;
-    height: @card-player-avatar-size;
+    width: @player-avatar-size;
+    height: @player-avatar-size;
     border-radius: 50%;
     overflow: hidden;
     flex-shrink: 0;
@@ -136,18 +144,18 @@
     box-shadow: none;
   }
 
-  .cardPlayerAvatarWrap + .cardPlayerAvatarWrap {
-    margin-left: -(@card-player-avatar-size * 0.2);
+  .playerAvatarWrap + .playerAvatarWrap {
+    margin-left: -(@player-avatar-size * 0.2);
   }
 
-  .cardPlayerAvatarImg {
+  .playerAvatarImg {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
   }
 
-  .cardPlayersRest {
+  .playersRest {
     flex: 1;
     min-width: 0;
     font-size: @font-size-body;
@@ -326,7 +334,6 @@
     white-space: nowrap;
   }
 
-  @player-avatar-size: @card-player-avatar-size;
 
   .modalDmValue {
     flex: 1;
@@ -338,56 +345,6 @@
     pointer-events: none;
     width: max-content;
     white-space: nowrap;
-  }
-
-  .modalPlayersRow {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 12px;
-    margin-top: 0;
-    min-width: 0;
-  }
-
-  .modalPlayersAvatars {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .modalPlayerAvatarWrap {
-    position: relative;
-    width: @player-avatar-size;
-    height: @player-avatar-size;
-    border-radius: 50%;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-sizing: border-box;
-    border: 0;
-    background-color: var(--color-bg-page-soft);
-    box-shadow: none;
-  }
-
-  .modalPlayerAvatarWrap + .modalPlayerAvatarWrap {
-    margin-left: -(@player-avatar-size * 0.2);
-  }
-
-  .modalPlayerAvatarImg {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-  }
-
-  .modalPlayersRest {
-    flex: 1;
-    min-width: 0;
-    font-size: @font-size-body;
-    line-height: 1.5;
-    color: var(--color-text-muted);
-    word-break: break-all;
   }
 
   .modalBody {
@@ -428,43 +385,43 @@
     white-space: pre-wrap;
   }
 
-  .plotToggle {
+  .recapToggle {
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
   }
 
-  .plotPrompt,
-  .plotContent {
+  .recapPrompt,
+  .recapContent {
     display: grid;
     grid-template-rows: 1fr;
     transition: grid-template-rows 240ms ease-in-out, opacity 180ms ease, visibility 180ms;
   }
 
-  .plotClip {
+  .recapClip {
     min-height: 0;
     overflow: hidden;
   }
 
-  .plotContent,
-  .plotOpen .plotPrompt {
+  .recapContent,
+  .recapOpen .recapPrompt {
     grid-template-rows: 0fr;
     opacity: 0;
     visibility: hidden;
   }
 
-  .plotOpen .plotContent {
+  .recapOpen .recapContent {
     grid-template-rows: 1fr;
     opacity: 1;
     visibility: visible;
   }
 
-  .plotBox {
+  .recapBox {
     padding: 20px;
     border-radius: 16px;
     background: var(--color-bg-card-soft);
   }
 
-  .plotHint {
+  .recapHint {
     display: block;
     text-align: center;
     font-size: @font-size-body;

@@ -47,51 +47,25 @@ function splitPlayersByAvatar(
   return { withPic, withoutPic };
 }
 
-function ModalPlayersRow({ players }: { players: string[] }) {
-  const { withPic, withoutPic } = splitPlayersByAvatar(players, PLAYER_PIC);
-  return (
-    <View className={styles.modalPlayersRow}>
-      {withPic.length ? (
-        <View className={styles.modalPlayersAvatars}>
-          {withPic.map((player, i) => (
-            <View
-              key={`${player.id}-${i}`}
-              className={styles.modalPlayerAvatarWrap}
-              style={{ zIndex: withPic.length - i }}
-            >
-              <Image
-                className={styles.modalPlayerAvatarImg}
-                src={player.src}
-                mode="aspectFill"
-              />
-            </View>
-          ))}
-        </View>
-      ) : null}
-      {withoutPic.length ? (
-        <Text className={styles.modalPlayersRest}>
-          {withPic.length ? ", " : ""}
-          {withoutPic.join(", ")}
-        </Text>
-      ) : null}
-    </View>
-  );
-}
+type PlayersRowProps = {
+  players: string[];
+  variant: "card" | "modal";
+};
 
-function CardPlayersRow({ players }: { players: string[] }) {
+function PlayersRow({ players, variant }: PlayersRowProps) {
   const { withPic, withoutPic } = splitPlayersByAvatar(players, PLAYER_PIC);
   return (
-    <View className={styles.cardPlayersRow}>
+    <View className={variant === "card" ? styles.cardPlayersRow : styles.modalPlayersRow}>
       {withPic.length ? (
-        <View className={styles.cardPlayersAvatars}>
+        <View className={styles.playersAvatars}>
           {withPic.map((player, i) => (
             <View
               key={`${player.id}-${i}`}
-              className={styles.cardPlayerAvatarWrap}
+              className={styles.playerAvatarWrap}
               style={{ zIndex: withPic.length - i }}
             >
               <Image
-                className={styles.cardPlayerAvatarImg}
+                className={styles.playerAvatarImg}
                 src={player.src}
                 mode="aspectFill"
               />
@@ -100,7 +74,7 @@ function CardPlayersRow({ players }: { players: string[] }) {
         </View>
       ) : null}
       {withoutPic.length ? (
-        <Text className={styles.cardPlayersRest}>
+        <Text className={styles.playersRest}>
           {withPic.length ? ", " : ""}
           {withoutPic.join(", ")}
         </Text>
@@ -119,29 +93,29 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
-function PlotBox({ plot }: { plot: string }) {
+function RecapBox({ recap }: { recap: string }) {
   const [open, setOpen] = useState(false);
   return (
     <View className={styles.modalNoteBlock}>
       <View className={styles.modalSectionTitle}>
         <View className={styles.sectionTitleBar} />
-        <Text>剧情</Text>
+        <Text>复盘</Text>
       </View>
       <View
-        className={`${styles.plotToggle} ${open ? styles.plotOpen : ""}`}
+        className={`${styles.recapToggle} ${open ? styles.recapOpen : ""}`}
         hoverClass="none"
         onClick={() => setOpen(value => !value)}
       >
-        <View className={styles.plotPrompt}>
-          <View className={styles.plotClip}>
-            <View className={styles.plotBox}>
-              <Text className={styles.plotHint}>点击查看剧透内容</Text>
+        <View className={styles.recapPrompt}>
+          <View className={styles.recapClip}>
+            <View className={styles.recapBox}>
+              <Text className={styles.recapHint}>点击查看剧透内容</Text>
             </View>
           </View>
         </View>
-        <View className={styles.plotContent}>
-          <View className={styles.plotClip}>
-            <Paragraphs text={plot} />
+        <View className={styles.recapContent}>
+          <View className={styles.recapClip}>
+            <Paragraphs text={recap} />
           </View>
         </View>
       </View>
@@ -153,11 +127,11 @@ type FilterType = "time" | "rating" | "wishlist";
 type ScriptListItem = ScriptGame | WishlistGame;
 
 const byTime = [...scriptGames].sort((a, b) => {
-  const [yearA, monthA] = a.time.split(".").map(Number);
-  const [yearB, monthB] = b.time.split(".").map(Number);
+  const [yearA, monthA] = a.playedMonth.split(".").map(Number);
+  const [yearB, monthB] = b.playedMonth.split(".").map(Number);
   return yearB - yearA || monthB - monthA;
 });
-const byRating = [...byTime].sort((a, b) => b.score - a.score);
+const byRating = [...byTime].sort((a, b) => b.personalScore - a.personalScore);
 const lists = { time: byTime, rating: byRating, wishlist };
 
 
@@ -172,11 +146,11 @@ export default function ScriptRecord() {
   const [activeItem, setActiveItem] = useState<ScriptListItem | null>(null);
   const [coverPreviewOpen, setCoverPreviewOpen] = useState(false);
   const [dmFullWidth, setDmFullWidth] = useState<boolean | null>(null);
-  const dmLayoutReady = !activeItem || !("time" in activeItem)
+  const dmLayoutReady = !activeItem || !("playedMonth" in activeItem)
     || !activeItem.dm?.trim() || dmFullWidth !== null;
 
   useLayoutEffect(() => {
-    if (!activeItem || !("time" in activeItem) || !activeItem.dm?.trim()) return;
+    if (!activeItem || !("playedMonth" in activeItem) || !activeItem.dm?.trim()) return;
     let cancelled = false;
     Taro.nextTick(() => {
       if (cancelled) return;
@@ -214,21 +188,21 @@ export default function ScriptRecord() {
   const visibleList: ScriptListItem[] = lists[filterType];
 
   const renderCardMeta = (item: ScriptListItem) => {
-    if ("duration" in item) {
+    if ("durationHours" in item) {
       return (
         <>
-          {item.duration ? (
+          {item.durationHours ? (
             <>
-              <Text className={styles.playTime}>{Math.ceil(item.duration)}h</Text>
+              <Text className={styles.playTime}>{Math.ceil(item.durationHours)}h</Text>
               <Text className={styles.metaDivider}>·</Text>
             </>
           ) : null}
-          <Text className={styles.playTime}>{item.people ? `${item.people}人` : "人数待补充"}</Text>
+          <Text className={styles.playTime}>{item.playerCount ? `${item.playerCount}人` : "人数待补充"}</Text>
         </>
       );
     }
 
-    const meta = [item.time?.trim(), item.score ? String(item.score) : ""].filter(Boolean);
+    const meta = [item.playedMonth?.trim(), item.personalScore ? String(item.personalScore) : ""].filter(Boolean);
     if (!meta.length) return <Text className={styles.playTime}>信息待补充</Text>;
     return (
       <>
@@ -243,17 +217,17 @@ export default function ScriptRecord() {
   };
 
   const renderModalMeta = (item: ScriptListItem) => {
-    const meta = "duration" in item
+    const meta = "durationHours" in item
       ? [
-          { label: "人数", value: item.people ? `${item.people}人` : "" },
-          { label: "时长", value: item.duration ? `${Math.ceil(item.duration)}h` : "待补充" },
+          { label: "人数", value: item.playerCount ? `${item.playerCount}人` : "" },
+          { label: "时长", value: item.durationHours ? `${Math.ceil(item.durationHours)}h` : "待补充" },
           { label: "类型", value: item.genre?.trim() || "" },
         ]
       : [
-          { label: "时间", value: item.time?.trim() || "" },
+          { label: "时间", value: item.playedMonth?.trim() || "" },
           { label: "角色", value: item.role?.trim() || "" },
-          { label: "评分", value: item.score ? `${item.score}分` : "" },
-          { label: "团队均分", value: item.teamScore != null ? `${item.teamScore}分` : "" },
+          { label: "评分", value: item.personalScore ? `${item.personalScore}分` : "" },
+          { label: "团队均分", value: item.teamAverageScore != null ? `${item.teamAverageScore}分` : "" },
           { label: "DM", value: item.dm?.trim() || "" },
         ];
 
@@ -296,7 +270,7 @@ export default function ScriptRecord() {
         setActiveItem(item);
       }}
     >
-      {item.img ? <Image className={styles.cover} src={item.img} /> : <View className={styles.cover} />}
+      {item.coverUrl ? <Image className={styles.cover} src={item.coverUrl} /> : <View className={styles.cover} />}
 
       <View className={styles.cardRight}>
         <View className={styles.cardHeaderRow}>
@@ -304,18 +278,18 @@ export default function ScriptRecord() {
           <View className={styles.cardHeaderRight}>{renderCardMeta(item)}</View>
         </View>
 
-        {"time" in item && item.players?.length ? (
-          <CardPlayersRow players={item.players} />
+        {"playedMonth" in item && item.players?.length ? (
+          <PlayersRow variant="card" players={item.players} />
         ) : null}
 
         <Text
           className={`${styles.description} ${
-            "time" in item && item.players?.length
+            "playedMonth" in item && item.players?.length
               ? styles.descriptionPreview
               : styles.descriptionPreviewFull
           }`}
         >
-          {item.desc?.trim() || "暂无简介"}
+          {item.description?.trim() || "暂无简介"}
         </Text>
       </View>
     </View>
@@ -350,13 +324,13 @@ export default function ScriptRecord() {
           >
             <View className={styles.modalHeader} catchMove>
               <View className={styles.modalTop}>
-                {activeItem.img ? (
-                  <Image className={styles.modalCover} src={activeItem.img} onClick={() => setCoverPreviewOpen(true)} />
+                {activeItem.coverUrl ? (
+                  <Image className={styles.modalCover} src={activeItem.coverUrl} onClick={() => setCoverPreviewOpen(true)} />
                 ) : <View className={styles.modalCover} />}
                 <View className={styles.modalTopMeta}>
                   <Text className={styles.modalTitle}>{activeItem.name?.trim() || "未命名剧本"}</Text>
-                  {"time" in activeItem && activeItem.players?.length ? (
-                    <ModalPlayersRow players={activeItem.players} />
+                  {"playedMonth" in activeItem && activeItem.players?.length ? (
+                    <PlayersRow variant="modal" players={activeItem.players} />
                   ) : null}
                   {renderModalMeta(activeItem)}
                 </View>
@@ -365,22 +339,22 @@ export default function ScriptRecord() {
 
             <View className={styles.modalBody}>
               <View className={styles.modalSectionTitle}><View className={styles.sectionTitleBar} /><Text>简介</Text></View>
-              <Paragraphs text={activeItem.desc?.trim() || "暂无简介"} />
+              <Paragraphs text={activeItem.description?.trim() || "暂无简介"} />
 
-              {"time" in activeItem && activeItem.comment?.trim() ? (
+              {"playedMonth" in activeItem && activeItem.notes?.trim() ? (
                 <View className={styles.modalNoteBlock}>
                   <View className={styles.modalSectionTitle}><View className={styles.sectionTitleBar} /><Text>备注</Text></View>
-                  <Paragraphs text={activeItem.comment} />
+                  <Paragraphs text={activeItem.notes} />
                 </View>
               ) : null}
-              {"time" in activeItem && activeItem.plot?.trim() ? (
-                <PlotBox plot={activeItem.plot} />
+              {"playedMonth" in activeItem && activeItem.recap?.trim() ? (
+                <RecapBox recap={activeItem.recap} />
               ) : null}
             </View>
           </View>
         </View>
       )}
-      {activeItem?.img && coverPreviewOpen && (
+      {activeItem?.coverUrl && coverPreviewOpen && (
         <View
           className={styles.coverPreviewMask}
           catchMove
@@ -391,7 +365,7 @@ export default function ScriptRecord() {
         >
           <Image
             className={styles.coverPreviewImage}
-            src={activeItem.img}
+            src={activeItem.coverUrl}
             mode="aspectFit"
           />
         </View>

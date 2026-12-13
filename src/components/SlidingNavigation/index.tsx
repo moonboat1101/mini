@@ -1,4 +1,4 @@
-import { View } from "@tarojs/components";
+import { View, type ITouchEvent } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
 import styles from "./index.module.less";
@@ -39,6 +39,8 @@ export default function SlidingNavigation({ className, items, value, onChange }:
 
   useEffect(() => {
     Taro.nextTick(measure);
+    // 挂载后只做一次初始测量，每次触摸开始时会重新测量。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const finish = (cancelled: boolean) => {
@@ -66,14 +68,14 @@ export default function SlidingNavigation({ className, items, value, onChange }:
         id={id}
         className={styles.track}
         catchMove
-        onTouchStart={(event) => {
+        onTouchStart={(event: ITouchEvent) => {
           const touch = event.touches[0];
           if (!touch) return;
           gesture.current = { startX: touch.clientX, x: touch.clientX, dragging: false, position: null };
           setPressed(true);
           measure();
         }}
-        onTouchMove={(event) => {
+        onTouchMove={(event: ITouchEvent) => {
           const touch = event.touches[0];
           if (!touch || !gesture.current) return;
           gesture.current.x = touch.clientX;
