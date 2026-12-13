@@ -124,7 +124,10 @@ export const saveMyCardExchangeProfile = async (profile: CloudCardExchangeProfil
 
 export const claimMembershipReward = async (): Promise<CloudCardExchangeProfile> => {
   if (!initCardExchangeCloud()) throw new Error("请在微信小程序中观看广告");
-  const result = await cloud().callFunction({ name: "cardExchangeMembership" });
+  const result = await cloud().callFunction({
+    name: "cardExchangeUser",
+    data: { action: "claimMembership" },
+  });
   if (!result.result?.profile) throw new Error("会员领取失败");
   cacheCardExchangeProfile(result.result.profile);
   return result.result.profile;
