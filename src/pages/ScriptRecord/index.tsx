@@ -309,7 +309,10 @@ export default function ScriptRecord() {
           { value: "rating", label: "按评分" },
           { value: "wishlist", label: "愿望单" },
         ]}
-        onChange={(value) => setFilterType(value as FilterType)}
+        onChange={(value) => {
+          setFilterType(value as FilterType);
+          Taro.pageScrollTo({ scrollTop: 0, duration: 0 });
+        }}
       />
 
       {activeItem && (
