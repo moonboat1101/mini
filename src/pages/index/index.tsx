@@ -10,7 +10,7 @@ const REPO_URL = "https://github.com/moonboat1101/moonboat-mini";
 const PROFILE_SMALL = "/assets/profile_small.jpg";
 const SCRIPT_RECORD_HERO =
   "https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEaEnhqkZt-maeNLw-MbRC7GTcieiemvwACMSEAAmiKkVQEP-RhE-beCz0E.png";
-const CARD_EXCHANGE_HERO = "https://img.remit.ee/i/nYe2K8jnvSTB";
+const CARD_EXCHANGE_HERO = "https://img.remit.ee/i/fXkpgnbr7xe2";
 export default function Index() {
   const [adFailed, setAdFailed] = useState(false);
   const systemInfo = Taro.getSystemInfoSync();
@@ -32,7 +32,7 @@ export default function Index() {
     {
       title: "抽卡记录",
       subtitle: "· 统计\n· 分析\n· 本地缓存",
-      backgroundImage: "https://img.remit.ee/i/RFDpKaRGNxLJ",
+      backgroundImage: "https://img.remit.ee/i/MxBq85H4jHql",
       url: "/pages/Genshin/index",
     },
     {
@@ -62,7 +62,7 @@ export default function Index() {
     },
   ];
   const wideCards = cards.slice(2, 3);
-  const shizhiCard = { title: "拾枝", backgroundImage: "https://img.remit.ee/i/ulkfVlsX5JZh", subtitle: "· 集原神卡\n· 集原魔卡", url: "/pages/Shizhi/index" };
+  const shizhiCard = { title: "拾枝", backgroundImage: "https://img.remit.ee/i/sTAGE825dYCV", subtitle: "· 集原神卡\n· 集原魔卡", url: "/pages/Shizhi/index" };
   const primaryCards = [shizhiCard, cards[1]];
   const funCards = cards.slice(3, 6);
   const aboutCard = cards[6];

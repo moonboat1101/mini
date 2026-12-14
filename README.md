@@ -67,10 +67,6 @@ pnpm peers check
 npm run build:weapp
 ```
 
-## 关于
-
-小程序素材来自官方网站、大型 Wiki 和 AI 生成等渠道。如权利方提出要求，我会第一时间配合下架相关素材。联系邮箱见小程序「关于」页。
-
 ## License
 
 MIT

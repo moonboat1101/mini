@@ -227,7 +227,7 @@ export default function ScriptRecord() {
           { label: "时间", value: item.playedMonth?.trim() || "" },
           { label: "角色", value: item.role?.trim() || "" },
           { label: "评分", value: item.personalScore ? `${item.personalScore}分` : "" },
-          { label: "团队均分", value: item.teamAverageScore != null ? `${item.teamAverageScore}分` : "" },
+          { label: "均分", value: item.teamAverageScore != null ? `${item.teamAverageScore}分` : "" },
           { label: "DM", value: item.dm?.trim() || "" },
         ];
 
