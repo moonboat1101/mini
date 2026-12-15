@@ -1,4 +1,5 @@
 import Taro from "@tarojs/taro";
+import { wxCloud } from "./cloud";
 import type { CardExchangeProfile } from "../pages/CardExchangeMarket/profileStore";
 import { saveCardExchangeProfile } from "../pages/CardExchangeMarket/profileStore";
 
@@ -33,20 +34,9 @@ type CachedCardRarityRanking = {
   expiresAt: number;
 };
 
-let initialized = false;
 let profileLoaded = false;
 let sharedProfile: CloudCardExchangeProfile | null = null;
 let profileRequest: Promise<CloudCardExchangeProfile | null> | null = null;
-
-const cloud = () => (globalThis as any).wx?.cloud;
-
-export const initCardExchangeCloud = () => {
-  const wxCloud = cloud();
-  if (!wxCloud || initialized) return Boolean(wxCloud);
-  wxCloud.init({ traceUser: true });
-  initialized = true;
-  return true;
-};
 
 export const getCachedCardExchangeProfile = (): CloudCardExchangeProfile | null => {
   try {
@@ -93,9 +83,9 @@ const cleanProfile = (profile: CloudCardExchangeProfile) => ({
 export const getMyCardExchangeProfile = async (): Promise<CloudCardExchangeProfile | null> => {
   if (profileLoaded) return sharedProfile;
   if (profileRequest) return profileRequest;
-  if (!initCardExchangeCloud()) return getCachedCardExchangeProfile();
+  if (!wxCloud) return getCachedCardExchangeProfile();
   profileRequest = (async () => {
-    const result = await cloud().callFunction({ name: "cardExchangeUser", data: { action: "get" } });
+    const result = await wxCloud.callFunction({ name: "cardExchangeUser", data: { action: "get" } });
     const profile = (result.result?.profile as CloudCardExchangeProfile | undefined) || null;
     if (profile) cacheCardExchangeProfile(profile);
     else {
@@ -112,19 +102,19 @@ export const getMyCardExchangeProfile = async (): Promise<CloudCardExchangeProfi
 export const saveMyCardExchangeProfile = async (profile: CloudCardExchangeProfile) => {
   const cached = getCachedCardExchangeProfile();
   const next = { ...profile, ...cleanProfile(profile), membershipExpiresAt: cached?.membershipExpiresAt, membershipAdCount: cached?.membershipAdCount, isAdmin: cached?.isAdmin === true, updatedAt: new Date().toISOString() };
-  if (!initCardExchangeCloud()) {
+  if (!wxCloud) {
     cacheCardExchangeProfile(next);
     return next;
   }
-  const result = await cloud().callFunction({ name: "cardExchangeUser", data: { action: "save", profile: cleanProfile(next) } });
+  const result = await wxCloud.callFunction({ name: "cardExchangeUser", data: { action: "save", profile: cleanProfile(next) } });
   next._id = result.result?._id || next._id;
   cacheCardExchangeProfile(next);
   return next;
 };
 
 export const claimMembershipReward = async (): Promise<CloudCardExchangeProfile> => {
-  if (!initCardExchangeCloud()) throw new Error("请在微信小程序中观看广告");
-  const result = await cloud().callFunction({
+  if (!wxCloud) throw new Error("请在微信小程序中观看广告");
+  const result = await wxCloud.callFunction({
     name: "cardExchangeUser",
     data: { action: "claimMembership" },
   });
@@ -134,8 +124,8 @@ export const claimMembershipReward = async (): Promise<CloudCardExchangeProfile>
 };
 
 export const getPublishedCardExchangeProfilesPage = async (page = 0, pageSize = 10, ownedFilterIds: string[] = [], wantedFilterIds: string[] = [], serverFilter: CardExchangeServerFilter = "all"): Promise<CardExchangeProfilePage> => {
-  if (!initCardExchangeCloud()) return { profiles: [], hasMore: false };
-  const result = await cloud().callFunction({
+  if (!wxCloud) return { profiles: [], hasMore: false };
+  const result = await wxCloud.callFunction({
     name: "cardExchangeMarket",
     data: { action: "market", page, pageSize, ownedFilterIds, wantedFilterIds, serverFilter },
   });
@@ -146,8 +136,8 @@ export const getPublishedCardExchangeProfilesPage = async (page = 0, pageSize = 
 };
 
 export const hideCardExchangeProfile = async (targetProfileId: string) => {
-  if (!initCardExchangeCloud()) throw new Error("当前环境不支持隐藏资料");
-  const result = await cloud().callFunction({
+  if (!wxCloud) throw new Error("当前环境不支持隐藏资料");
+  const result = await wxCloud.callFunction({
     name: "cardExchangeMarket",
     data: { action: "hide", targetProfileId },
   });
@@ -166,8 +156,8 @@ export const getCardRarityRanking = async (): Promise<CardRarityRanking> => {
     // 本地缓存不可用时继续走云函数。
   }
 
-  if (!initCardExchangeCloud()) return { totalProfiles: 0, scores: {} };
-  const result = await cloud().callFunction({ name: "cardRarityRanking" });
+  if (!wxCloud) return { totalProfiles: 0, scores: {} };
+  const result = await wxCloud.callFunction({ name: "cardRarityRanking" });
   const ranking = {
     totalProfiles: Number(result.result?.totalProfiles) || 0,
     scores: result.result?.scores || {},
@@ -186,8 +176,8 @@ export const getCardRarityRanking = async (): Promise<CardRarityRanking> => {
 
 /** 仅验证当前微信身份；不申请昵称、头像或其他个人资料。 */
 export const loginCardExchangeUser = async (): Promise<CloudCardExchangeProfile | null> => {
-  if (!initCardExchangeCloud()) throw new Error("当前环境不支持云登录");
-  const result = await cloud().callFunction({ name: "cardExchangeUser", data: { action: "login" } });
+  if (!wxCloud) throw new Error("当前环境不支持云登录");
+  const result = await wxCloud.callFunction({ name: "cardExchangeUser", data: { action: "login" } });
   if (!result.result?.authenticated) throw new Error("微信身份验证失败");
   const profile = (result.result?.profile as CloudCardExchangeProfile | undefined) || null;
   if (profile) cacheCardExchangeProfile(profile);

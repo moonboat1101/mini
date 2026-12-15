@@ -3,6 +3,7 @@ export default defineAppConfig({
   pages: [
     "pages/index/index",
     "pages/Shizhi/index",
+    "pages/Cricket/index",
     "pages/Genshin/index",
     "pages/HanDou/index",
     "pages/Sudoku/index",

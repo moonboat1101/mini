@@ -1,0 +1,5 @@
+{
+  "triggers": [
+    { "name": "cricketDaily", "type": "timer", "config": "0 0 0 * * * *" }
+  ]
+}

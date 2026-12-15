@@ -61,7 +61,7 @@ export default function Index() {
       url: "/pages/About/index",
     },
   ];
-  const wideCards = cards.slice(2, 3);
+  const cricket = { title: "原神斗蛐蛐", subtitle: "每日一场 · 竞猜胜方", heroImage: "https://img.remit.ee/i/VAagzcyXdWkK", url: "/pages/Cricket/index" };
   const shizhiCard = { title: "拾枝", backgroundImage: "https://img.remit.ee/i/sTAGE825dYCV", subtitle: "· 集原神卡\n· 集原魔卡", url: "/pages/Shizhi/index" };
   const primaryCards = [shizhiCard, cards[1]];
   const funCards = cards.slice(3, 6);
@@ -108,7 +108,7 @@ export default function Index() {
           className={`${styles.featureArtwork} ${styles.cardExchangeFeatureArtwork}`}
           src={heroImage}
           mode="aspectFill"
-        />{i.title === "月谕圣牌" ? <View className={`${styles.featureBackdrop} ${styles.cardExchangeBackdrop}`} /> : null}</> : null}
+        /><View className={`${styles.featureBackdrop} ${styles.cardExchangeBackdrop}`} /></> : null}
         <View className={styles.featureCopy}>
           <Text className={styles.cardTitle}>{i.title}</Text>
           <Text className={styles.featureHint}>{"subtitle" in i ? i.subtitle : ""}</Text>
@@ -162,12 +162,15 @@ export default function Index() {
         <View className={`${styles.cardList} ${styles.wideCardList}`}>
           {renderCard(cards[0], "wide")}
         </View>
+        <View className={`${styles.cardList} ${styles.wideCardList}`}>
+          {renderCard(cricket, "wide")}
+        </View>
         <View className={`${styles.cardList} ${styles.primaryCardList}`}>
           {primaryCards.map((card) => renderCard(card, "primary"))}
         </View>
 
         <View className={`${styles.cardList} ${styles.wideCardList}`}>
-          {wideCards.map((card) => renderCard(card, "wide"))}
+          {renderCard(cards[2], "wide")}
         </View>
 
         <View className={styles.funHub}>

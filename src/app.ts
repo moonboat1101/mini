@@ -1,9 +1,9 @@
 import { PropsWithChildren } from "react";
-import { initCardExchangeCloud } from "./services/cardExchangeCloud";
+import { wxCloud } from "./services/cloud";
 import "./styles/iconfont.less";
 import "./styles/theme.less";
 
-initCardExchangeCloud();
+wxCloud?.init({ traceUser: true });
 
 function App({ children }: PropsWithChildren<any>) {
   return children;

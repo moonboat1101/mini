@@ -1,0 +1,947 @@
+[
+  {
+    "id": "character:0001",
+    "type": "character",
+    "sourceId": "0001",
+    "name": "空/荧",
+    "avatarKey": "空/荧"
+  },
+  {
+    "id": "character:0002",
+    "type": "character",
+    "sourceId": "0002",
+    "name": "莫娜",
+    "avatarKey": "莫娜"
+  },
+  {
+    "id": "character:0003",
+    "type": "character",
+    "sourceId": "0003",
+    "name": "琴",
+    "avatarKey": "琴"
+  },
+  {
+    "id": "character:0004",
+    "type": "character",
+    "sourceId": "0004",
+    "name": "七七",
+    "avatarKey": "七七"
+  },
+  {
+    "id": "character:0005",
+    "type": "character",
+    "sourceId": "0005",
+    "name": "刻晴",
+    "avatarKey": "刻晴"
+  },
+  {
+    "id": "character:0006",
+    "type": "character",
+    "sourceId": "0006",
+    "name": "迪卢克",
+    "avatarKey": "迪卢克"
+  },
+  {
+    "id": "character:0007",
+    "type": "character",
+    "sourceId": "0007",
+    "name": "温迪",
+    "avatarKey": "温迪"
+  },
+  {
+    "id": "character:0008",
+    "type": "character",
+    "sourceId": "0008",
+    "name": "可莉",
+    "avatarKey": "可莉"
+  },
+  {
+    "id": "character:0009",
+    "type": "character",
+    "sourceId": "0009",
+    "name": "达达利亚",
+    "avatarKey": "达达利亚"
+  },
+  {
+    "id": "character:0010",
+    "type": "character",
+    "sourceId": "0010",
+    "name": "钟离",
+    "avatarKey": "钟离"
+  },
+  {
+    "id": "character:0011",
+    "type": "character",
+    "sourceId": "0011",
+    "name": "阿贝多",
+    "avatarKey": "阿贝多"
+  },
+  {
+    "id": "character:0012",
+    "type": "character",
+    "sourceId": "0012",
+    "name": "甘雨",
+    "avatarKey": "甘雨"
+  },
+  {
+    "id": "character:0013",
+    "type": "character",
+    "sourceId": "0013",
+    "name": "魈",
+    "avatarKey": "魈"
+  },
+  {
+    "id": "character:0014",
+    "type": "character",
+    "sourceId": "0014",
+    "name": "胡桃",
+    "avatarKey": "胡桃"
+  },
+  {
+    "id": "character:0015",
+    "type": "character",
+    "sourceId": "0015",
+    "name": "优菈",
+    "avatarKey": "优菈"
+  },
+  {
+    "id": "character:0016",
+    "type": "character",
+    "sourceId": "0016",
+    "name": "万叶",
+    "avatarKey": "万叶"
+  },
+  {
+    "id": "character:0017",
+    "type": "character",
+    "sourceId": "0017",
+    "name": "神里绫华",
+    "avatarKey": "神里绫华"
+  },
+  {
+    "id": "character:0018",
+    "type": "character",
+    "sourceId": "0018",
+    "name": "宵宫",
+    "avatarKey": "宵宫"
+  },
+  {
+    "id": "character:0019",
+    "type": "character",
+    "sourceId": "0019",
+    "name": "雷电将军",
+    "avatarKey": "雷电将军"
+  },
+  {
+    "id": "character:0020",
+    "type": "character",
+    "sourceId": "0020",
+    "name": "珊瑚宫心海",
+    "avatarKey": "珊瑚宫心海"
+  },
+  {
+    "id": "character:0021",
+    "type": "character",
+    "sourceId": "0021",
+    "name": "荒泷一斗",
+    "avatarKey": "荒泷一斗"
+  },
+  {
+    "id": "character:0022",
+    "type": "character",
+    "sourceId": "0022",
+    "name": "申鹤",
+    "avatarKey": "申鹤"
+  },
+  {
+    "id": "character:0023",
+    "type": "character",
+    "sourceId": "0023",
+    "name": "八重神子",
+    "avatarKey": "八重神子"
+  },
+  {
+    "id": "character:0024",
+    "type": "character",
+    "sourceId": "0024",
+    "name": "神里绫人",
+    "avatarKey": "神里绫人"
+  },
+  {
+    "id": "character:0025",
+    "type": "character",
+    "sourceId": "0025",
+    "name": "夜兰",
+    "avatarKey": "夜兰"
+  },
+  {
+    "id": "character:0026",
+    "type": "character",
+    "sourceId": "0026",
+    "name": "提纳里",
+    "avatarKey": "提纳里"
+  },
+  {
+    "id": "character:0027",
+    "type": "character",
+    "sourceId": "0027",
+    "name": "妮露",
+    "avatarKey": "妮露"
+  },
+  {
+    "id": "character:0028",
+    "type": "character",
+    "sourceId": "0028",
+    "name": "赛诺",
+    "avatarKey": "赛诺"
+  },
+  {
+    "id": "character:0029",
+    "type": "character",
+    "sourceId": "0029",
+    "name": "纳西妲",
+    "avatarKey": "纳西妲"
+  },
+  {
+    "id": "character:0030",
+    "type": "character",
+    "sourceId": "0030",
+    "name": "流浪者",
+    "avatarKey": "流浪者"
+  },
+  {
+    "id": "character:0031",
+    "type": "character",
+    "sourceId": "0031",
+    "name": "艾尔海森",
+    "avatarKey": "艾尔海森"
+  },
+  {
+    "id": "character:0032",
+    "type": "character",
+    "sourceId": "0032",
+    "name": "迪希雅",
+    "avatarKey": "迪希雅"
+  },
+  {
+    "id": "character:0033",
+    "type": "character",
+    "sourceId": "0033",
+    "name": "白术",
+    "avatarKey": "白术"
+  },
+  {
+    "id": "character:0034",
+    "type": "character",
+    "sourceId": "0034",
+    "name": "林尼",
+    "avatarKey": "林尼"
+  },
+  {
+    "id": "character:0035",
+    "type": "character",
+    "sourceId": "0035",
+    "name": "莱欧斯利",
+    "avatarKey": "莱欧斯利"
+  },
+  {
+    "id": "character:0036",
+    "type": "character",
+    "sourceId": "0036",
+    "name": "那维莱特",
+    "avatarKey": "那维莱特"
+  },
+  {
+    "id": "character:0037",
+    "type": "character",
+    "sourceId": "0037",
+    "name": "芙宁娜",
+    "avatarKey": "芙宁娜"
+  },
+  {
+    "id": "character:0038",
+    "type": "character",
+    "sourceId": "0038",
+    "name": "娜维娅",
+    "avatarKey": "娜维娅"
+  },
+  {
+    "id": "character:0039",
+    "type": "character",
+    "sourceId": "0039",
+    "name": "闲云",
+    "avatarKey": "闲云"
+  },
+  {
+    "id": "character:0040",
+    "type": "character",
+    "sourceId": "0040",
+    "name": "千织",
+    "avatarKey": "千织"
+  },
+  {
+    "id": "character:0041",
+    "type": "character",
+    "sourceId": "0041",
+    "name": "阿蕾奇诺",
+    "avatarKey": "阿蕾奇诺"
+  },
+  {
+    "id": "character:0042",
+    "type": "character",
+    "sourceId": "0042",
+    "name": "克洛琳德",
+    "avatarKey": "克洛琳德"
+  },
+  {
+    "id": "character:0043",
+    "type": "character",
+    "sourceId": "0043",
+    "name": "希格雯",
+    "avatarKey": "希格雯"
+  },
+  {
+    "id": "character:0044",
+    "type": "character",
+    "sourceId": "0044",
+    "name": "艾梅莉埃",
+    "avatarKey": "艾梅莉埃"
+  },
+  {
+    "id": "character:0045",
+    "type": "character",
+    "sourceId": "0045",
+    "name": "玛拉妮",
+    "avatarKey": "玛拉妮"
+  },
+  {
+    "id": "character:0046",
+    "type": "character",
+    "sourceId": "0046",
+    "name": "基尼奇",
+    "avatarKey": "基尼奇"
+  },
+  {
+    "id": "character:0047",
+    "type": "character",
+    "sourceId": "0047",
+    "name": "希诺宁",
+    "avatarKey": "希诺宁"
+  },
+  {
+    "id": "character:0048",
+    "type": "character",
+    "sourceId": "0048",
+    "name": "恰斯卡",
+    "avatarKey": "恰斯卡"
+  },
+  {
+    "id": "character:0049",
+    "type": "character",
+    "sourceId": "0049",
+    "name": "茜特菈莉",
+    "avatarKey": "茜特菈莉"
+  },
+  {
+    "id": "character:0050",
+    "type": "character",
+    "sourceId": "0050",
+    "name": "玛薇卡",
+    "avatarKey": "玛薇卡"
+  },
+  {
+    "id": "character:0051",
+    "type": "character",
+    "sourceId": "0051",
+    "name": "梦见月瑞希",
+    "avatarKey": "梦见月瑞希"
+  },
+  {
+    "id": "character:0052",
+    "type": "character",
+    "sourceId": "0052",
+    "name": "瓦雷莎",
+    "avatarKey": "瓦雷莎"
+  },
+  {
+    "id": "character:0053",
+    "type": "character",
+    "sourceId": "0053",
+    "name": "爱可菲",
+    "avatarKey": "爱可菲"
+  },
+  {
+    "id": "character:0054",
+    "type": "character",
+    "sourceId": "0054",
+    "name": "丝柯克",
+    "avatarKey": "丝柯克"
+  },
+  {
+    "id": "character:0055",
+    "type": "character",
+    "sourceId": "0055",
+    "name": "伊涅芙",
+    "avatarKey": "伊涅芙"
+  },
+  {
+    "id": "character:0056",
+    "type": "character",
+    "sourceId": "0056",
+    "name": "菈乌玛",
+    "avatarKey": "菈乌玛"
+  },
+  {
+    "id": "character:0057",
+    "type": "character",
+    "sourceId": "0057",
+    "name": "菲林斯",
+    "avatarKey": "菲林斯"
+  },
+  {
+    "id": "character:0058",
+    "type": "character",
+    "sourceId": "0058",
+    "name": "奈芙尔",
+    "avatarKey": "奈芙尔"
+  },
+  {
+    "id": "character:0059",
+    "type": "character",
+    "sourceId": "0059",
+    "name": "杜林",
+    "avatarKey": "杜林"
+  },
+  {
+    "id": "character:0060",
+    "type": "character",
+    "sourceId": "0060",
+    "name": "哥伦比娅",
+    "avatarKey": "哥伦比娅"
+  },
+  {
+    "id": "character:0061",
+    "type": "character",
+    "sourceId": "0061",
+    "name": "兹白",
+    "avatarKey": "兹白"
+  },
+  {
+    "id": "character:0062",
+    "type": "character",
+    "sourceId": "0062",
+    "name": "法尔伽",
+    "avatarKey": "法尔伽"
+  },
+  {
+    "id": "character:0063",
+    "type": "character",
+    "sourceId": "0063",
+    "name": "莉奈娅",
+    "avatarKey": "莉奈娅"
+  },
+  {
+    "id": "character:0064",
+    "type": "character",
+    "sourceId": "0064",
+    "name": "尼可",
+    "avatarKey": "尼可"
+  },
+  {
+    "id": "character:0065",
+    "type": "character",
+    "sourceId": "0065",
+    "name": "洛恩",
+    "avatarKey": "洛恩"
+  },
+  {
+    "id": "character:0066",
+    "type": "character",
+    "sourceId": "0066",
+    "name": "桑多涅",
+    "avatarKey": "桑多涅"
+  },
+  {
+    "id": "character:0067",
+    "type": "character",
+    "sourceId": "0067",
+    "name": "奥黛塔",
+    "avatarKey": "奥黛塔"
+  },
+  {
+    "id": "character:0068",
+    "type": "character",
+    "sourceId": "0068",
+    "name": "薇斯纳",
+    "avatarKey": "薇斯纳"
+  },
+  {
+    "id": "character:0069",
+    "type": "character",
+    "sourceId": "0069",
+    "name": "沃雅妮莎",
+    "avatarKey": "沃雅妮莎"
+  },
+  {
+    "id": "character:1001",
+    "type": "character",
+    "sourceId": "1001",
+    "name": "安柏",
+    "avatarKey": "安柏"
+  },
+  {
+    "id": "character:1002",
+    "type": "character",
+    "sourceId": "1002",
+    "name": "凯亚",
+    "avatarKey": "凯亚"
+  },
+  {
+    "id": "character:1003",
+    "type": "character",
+    "sourceId": "1003",
+    "name": "丽莎",
+    "avatarKey": "丽莎"
+  },
+  {
+    "id": "character:1004",
+    "type": "character",
+    "sourceId": "1004",
+    "name": "芭芭拉",
+    "avatarKey": "芭芭拉"
+  },
+  {
+    "id": "character:1005",
+    "type": "character",
+    "sourceId": "1005",
+    "name": "雷泽",
+    "avatarKey": "雷泽"
+  },
+  {
+    "id": "character:1006",
+    "type": "character",
+    "sourceId": "1006",
+    "name": "香菱",
+    "avatarKey": "香菱"
+  },
+  {
+    "id": "character:1007",
+    "type": "character",
+    "sourceId": "1007",
+    "name": "北斗",
+    "avatarKey": "北斗"
+  },
+  {
+    "id": "character:1008",
+    "type": "character",
+    "sourceId": "1008",
+    "name": "行秋",
+    "avatarKey": "行秋"
+  },
+  {
+    "id": "character:1009",
+    "type": "character",
+    "sourceId": "1009",
+    "name": "凝光",
+    "avatarKey": "凝光"
+  },
+  {
+    "id": "character:1010",
+    "type": "character",
+    "sourceId": "1010",
+    "name": "菲谢尔",
+    "avatarKey": "菲谢尔"
+  },
+  {
+    "id": "character:1011",
+    "type": "character",
+    "sourceId": "1011",
+    "name": "班尼特",
+    "avatarKey": "班尼特"
+  },
+  {
+    "id": "character:1012",
+    "type": "character",
+    "sourceId": "1012",
+    "name": "诺艾尔",
+    "avatarKey": "诺艾尔"
+  },
+  {
+    "id": "character:1013",
+    "type": "character",
+    "sourceId": "1013",
+    "name": "重云",
+    "avatarKey": "重云"
+  },
+  {
+    "id": "character:1014",
+    "type": "character",
+    "sourceId": "1014",
+    "name": "砂糖",
+    "avatarKey": "砂糖"
+  },
+  {
+    "id": "character:1015",
+    "type": "character",
+    "sourceId": "1015",
+    "name": "迪奥娜",
+    "avatarKey": "迪奥娜"
+  },
+  {
+    "id": "character:1016",
+    "type": "character",
+    "sourceId": "1016",
+    "name": "辛焱",
+    "avatarKey": "辛焱"
+  },
+  {
+    "id": "character:1017",
+    "type": "character",
+    "sourceId": "1017",
+    "name": "罗莎莉亚",
+    "avatarKey": "罗莎莉亚"
+  },
+  {
+    "id": "character:1018",
+    "type": "character",
+    "sourceId": "1018",
+    "name": "烟绯",
+    "avatarKey": "烟绯"
+  },
+  {
+    "id": "character:1019",
+    "type": "character",
+    "sourceId": "1019",
+    "name": "早柚",
+    "avatarKey": "早柚"
+  },
+  {
+    "id": "character:1020",
+    "type": "character",
+    "sourceId": "1020",
+    "name": "九条裟罗",
+    "avatarKey": "九条裟罗"
+  },
+  {
+    "id": "character:1021",
+    "type": "character",
+    "sourceId": "1021",
+    "name": "托马",
+    "avatarKey": "托马"
+  },
+  {
+    "id": "character:1022",
+    "type": "character",
+    "sourceId": "1022",
+    "name": "五郎",
+    "avatarKey": "五郎"
+  },
+  {
+    "id": "character:1023",
+    "type": "character",
+    "sourceId": "1023",
+    "name": "云堇",
+    "avatarKey": "云堇"
+  },
+  {
+    "id": "character:1024",
+    "type": "character",
+    "sourceId": "1024",
+    "name": "久岐忍",
+    "avatarKey": "久岐忍"
+  },
+  {
+    "id": "character:1025",
+    "type": "character",
+    "sourceId": "1025",
+    "name": "鹿野院平藏",
+    "avatarKey": "鹿野院平藏"
+  },
+  {
+    "id": "character:1026",
+    "type": "character",
+    "sourceId": "1026",
+    "name": "柯莱",
+    "avatarKey": "柯莱"
+  },
+  {
+    "id": "character:1027",
+    "type": "character",
+    "sourceId": "1027",
+    "name": "多莉",
+    "avatarKey": "多莉"
+  },
+  {
+    "id": "character:1028",
+    "type": "character",
+    "sourceId": "1028",
+    "name": "坎蒂丝",
+    "avatarKey": "坎蒂丝"
+  },
+  {
+    "id": "character:1029",
+    "type": "character",
+    "sourceId": "1029",
+    "name": "莱依拉",
+    "avatarKey": "莱依拉"
+  },
+  {
+    "id": "character:1030",
+    "type": "character",
+    "sourceId": "1030",
+    "name": "珐露珊",
+    "avatarKey": "珐露珊"
+  },
+  {
+    "id": "character:1031",
+    "type": "character",
+    "sourceId": "1031",
+    "name": "瑶瑶",
+    "avatarKey": "瑶瑶"
+  },
+  {
+    "id": "character:1032",
+    "type": "character",
+    "sourceId": "1032",
+    "name": "米卡",
+    "avatarKey": "米卡"
+  },
+  {
+    "id": "character:1033",
+    "type": "character",
+    "sourceId": "1033",
+    "name": "卡维",
+    "avatarKey": "卡维"
+  },
+  {
+    "id": "character:1034",
+    "type": "character",
+    "sourceId": "1034",
+    "name": "绮良良",
+    "avatarKey": "绮良良"
+  },
+  {
+    "id": "character:1035",
+    "type": "character",
+    "sourceId": "1035",
+    "name": "琳妮特",
+    "avatarKey": "琳妮特"
+  },
+  {
+    "id": "character:1036",
+    "type": "character",
+    "sourceId": "1036",
+    "name": "菲米尼",
+    "avatarKey": "菲米尼"
+  },
+  {
+    "id": "character:1037",
+    "type": "character",
+    "sourceId": "1037",
+    "name": "夏洛蒂",
+    "avatarKey": "夏洛蒂"
+  },
+  {
+    "id": "character:1038",
+    "type": "character",
+    "sourceId": "1038",
+    "name": "夏沃蕾",
+    "avatarKey": "夏沃蕾"
+  },
+  {
+    "id": "character:1039",
+    "type": "character",
+    "sourceId": "1039",
+    "name": "嘉明",
+    "avatarKey": "嘉明"
+  },
+  {
+    "id": "character:1040",
+    "type": "character",
+    "sourceId": "1040",
+    "name": "赛索斯",
+    "avatarKey": "赛索斯"
+  },
+  {
+    "id": "character:1041",
+    "type": "character",
+    "sourceId": "1041",
+    "name": "卡齐娜",
+    "avatarKey": "卡齐娜"
+  },
+  {
+    "id": "character:1042",
+    "type": "character",
+    "sourceId": "1042",
+    "name": "欧洛伦",
+    "avatarKey": "欧洛伦"
+  },
+  {
+    "id": "character:1043",
+    "type": "character",
+    "sourceId": "1043",
+    "name": "蓝砚",
+    "avatarKey": "蓝砚"
+  },
+  {
+    "id": "character:1044",
+    "type": "character",
+    "sourceId": "1044",
+    "name": "伊安珊",
+    "avatarKey": "伊安珊"
+  },
+  {
+    "id": "character:1045",
+    "type": "character",
+    "sourceId": "1045",
+    "name": "伊法",
+    "avatarKey": "伊法"
+  },
+  {
+    "id": "character:1046",
+    "type": "character",
+    "sourceId": "1046",
+    "name": "塔利雅",
+    "avatarKey": "塔利雅"
+  },
+  {
+    "id": "character:1047",
+    "type": "character",
+    "sourceId": "1047",
+    "name": "爱诺",
+    "avatarKey": "爱诺"
+  },
+  {
+    "id": "character:1048",
+    "type": "character",
+    "sourceId": "1048",
+    "name": "雅珂达",
+    "avatarKey": "雅珂达"
+  },
+  {
+    "id": "character:1049",
+    "type": "character",
+    "sourceId": "1049",
+    "name": "叶洛亚",
+    "avatarKey": "叶洛亚"
+  },
+  {
+    "id": "character:1050",
+    "type": "character",
+    "sourceId": "1050",
+    "name": "布伦妮",
+    "avatarKey": "布伦妮"
+  },
+  {
+    "id": "character:1051",
+    "type": "character",
+    "sourceId": "1051",
+    "name": "阿罗夏",
+    "avatarKey": "阿罗夏"
+  },
+  {
+    "id": "character:0070",
+    "type": "character",
+    "sourceId": "0070",
+    "name": "米提亚",
+    "avatarKey": "米提亚"
+  },
+  {
+    "id": "character:1052",
+    "type": "character",
+    "sourceId": "1052",
+    "name": "瓦列里",
+    "avatarKey": "瓦列里"
+  },
+  {
+    "id": "monster:2001",
+    "type": "monster",
+    "sourceId": "2001",
+    "name": "裂空的魔龙",
+    "avatarKey": "https://patchwiki.biligame.com/images/ys/8/8f/bkcdq019984e3h26l047uqgm7madzpe.png"
+  },
+  {
+    "id": "monster:2002",
+    "type": "monster",
+    "sourceId": "2002",
+    "name": "北风的王狼",
+    "avatarKey": "https://patchwiki.biligame.com/images/ys/1/12/gbtocbqcmbk46dmmk21oe62c926hr50.png"
+  },
+  {
+    "id": "monster:2003",
+    "type": "monster",
+    "sourceId": "2003",
+    "name": "「公子」",
+    "avatarKey": "https://patchwiki.biligame.com/images/ys/a/a8/pe4d27m0fkvj817esyfwwdw0oioxqn0.png"
+  },
+  {
+    "id": "monster:2004",
+    "type": "monster",
+    "sourceId": "2004",
+    "name": "若陀龙王",
+    "avatarKey": "https://patchwiki.biligame.com/images/ys/7/7d/8n2utxi8oxzjvgrb69kw43tw5dtk5ij.png"
+  },
+  {
+    "id": "monster:2005",
+    "type": "monster",
+    "sourceId": "2005",
+    "name": "「女士」",
+    "avatarKey": "https://patchwiki.biligame.com/images/ys/c/c8/pci04mzw27uaie8sfyc7i75v2p427a2.png"
+  },
+  {
+    "id": "monster:2006",
+    "type": "monster",
+    "sourceId": "2006",
+    "name": "「雷电将军」",
+    "avatarKey": "https://patchwiki.biligame.com/images/ys/9/9b/9qjd2js3r4drup05pxb5gaylf1co0kx.png"
+  },
+  {
+    "id": "monster:2007",
+    "type": "monster",
+    "sourceId": "2007",
+    "name": "「正机之神」",
+    "avatarKey": "https://upload-static.hoyoverse.com/hoyolab-wiki/2022/11/03/36540823/a58ebf908dbf998503ab9c2f5def4175_6402299760254249507.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2008",
+    "type": "monster",
+    "sourceId": "2008",
+    "name": "绿洲守望者",
+    "avatarKey": "https://upload-static.hoyoverse.com/hoyolab-wiki/2023/07/31/88072335/42ef72974a3afdc4c83cb0edae9d79cc_880047519767182246.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2009",
+    "type": "monster",
+    "sourceId": "2009",
+    "name": "吞星之鲸",
+    "avatarKey": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2023/12/26/157749474/7fc9c536074a921e57134bc296a26fee_6165415112967271666.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2010",
+    "type": "monster",
+    "sourceId": "2010",
+    "name": "「仆人」",
+    "avatarKey": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2024/04/24/157749474/6b4b116756d981200b75df997877efd7_2559029294027749724.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2011",
+    "type": "monster",
+    "sourceId": "2011",
+    "name": "蚀灭源焰之主",
+    "avatarKey": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2024/12/26/b4317e98e513ab901f6b9504ec2fcc38_6097332495522279984.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2012",
+    "type": "monster",
+    "sourceId": "2012",
+    "name": "门扉前的弈局",
+    "avatarKey": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/04/24/fba8f5e6fc34f18421bb00b2a734884a_8113248538323096732.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2013",
+    "type": "monster",
+    "sourceId": "2013",
+    "name": "多托雷",
+    "avatarKey": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/15/1128ce5dd822b36609883ebb9ade504c_4571699314011214332.png?x-oss-process=image%2Fformat%2Cwebp"
+  }
+]

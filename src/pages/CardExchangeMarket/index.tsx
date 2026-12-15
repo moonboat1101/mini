@@ -1,6 +1,6 @@
 import { AdCustom, Button, Picker, Text, View } from "@tarojs/components";
-import Taro, { useReachBottom } from "@tarojs/taro";
-import { Fragment, useEffect, useRef, useState } from "react";
+import Taro, { usePullDownRefresh, useReachBottom } from "@tarojs/taro";
+import { Fragment, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { usePageShare } from "../../hooks/usePageShare";
 import CardExchangeMine from "../CardExchangeMine";
 import CardCharacterAssociation from "../CardCharacterAssociation";
@@ -23,6 +23,7 @@ type FilterTarget = "owned" | "wanted" | null;
 type MarketTab = "market" | "ranking" | "mine" | "association";
 type ServerType = "official" | "bilibili" | "overseas";
 type ServerFilter = CardExchangeServerFilter;
+type RefreshMarket = () => Promise<void>;
 // 云函数每页最多返回 20 条展示数据；比原先 10 条少一半翻页与云函数调用。
 const PAGE_SIZE = 20;
 const MARKET_AD_UNIT_ID = "adunit-2a8fb17005927eb1";
@@ -71,6 +72,18 @@ const MARKET_NOTICES = [
 
 export default function CardExchangeMarket() {
   const [activeTab, setActiveTab] = useState<MarketTab>("market");
+  const refreshMarket = useRef<RefreshMarket>(null);
+  const refreshing = useRef(false);
+  usePullDownRefresh(async () => {
+    if (refreshing.current) return;
+    refreshing.current = true;
+    try {
+      if (activeTab === "market") await refreshMarket.current?.();
+    } finally {
+      refreshing.current = false;
+      Taro.stopPullDownRefresh();
+    }
+  });
   const switchTab = (tab: MarketTab) => {
     if (tab === activeTab) return;
 
@@ -85,7 +98,7 @@ export default function CardExchangeMarket() {
   return (
     <View className={styles.exchangeHub}>
       <View className={styles.panelStage} key={activeTab}>
-        {activeTab === "market" ? <MarketPanel /> : null}
+        {activeTab === "market" ? <MarketPanel refreshRef={refreshMarket} /> : null}
         {activeTab === "ranking" ? <CardRarityRanking /> : null}
         {activeTab === "mine" ? <CardExchangeMine /> : null}
         {activeTab === "association" ? <CardCharacterAssociation /> : null}
@@ -105,7 +118,7 @@ export default function CardExchangeMarket() {
   );
 }
 
-function MarketPanel() {
+function MarketPanel({ refreshRef }: { refreshRef: Ref<RefreshMarket> }) {
   const [adFailed, setAdFailed] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
@@ -146,11 +159,11 @@ function MarketPanel() {
     setFilterPickerIds([...(target === "owned" ? ownedFilterIds : wantedFilterIds)]);
     setFilterTarget(target);
   };
-  const loadPage = async (page: number, replace = false, ownedFilters = ownedFilterIds, wantedFilters = wantedFilterIds, server = serverFilter) => {
+  const loadPage = async (page: number, replace = false, ownedFilters = ownedFilterIds, wantedFilters = wantedFilterIds, server = serverFilter, pullDown = false) => {
     const version = ++loadVersion.current;
     if (replace) {
       setLoading(true);
-      Taro.showLoading({ title: "加载市场资料", mask: true });
+      if (!pullDown) Taro.showLoading({ title: "加载市场资料", mask: true });
     }
     else setLoadingMore(true);
     try {
@@ -166,7 +179,7 @@ function MarketPanel() {
       if (version === loadVersion.current) {
         setLoading(false);
         setLoadingMore(false);
-        if (replace) Taro.hideLoading();
+        if (replace && !pullDown) Taro.hideLoading();
       }
     }
   };
@@ -218,6 +231,11 @@ function MarketPanel() {
     // 挂载时只加载一次首页，后续筛选和翻页由交互事件触发。
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useImperativeHandle(refreshRef, () => async () => {
+    if (loading || hiding.current || filterTarget) return;
+    await loadPage(0, true, ownedFilterIds, wantedFilterIds, serverFilter, true);
+  });
 
   useReachBottom(() => {
     if (!loading && !loadingMore && hasMore) loadPage(nextPage);

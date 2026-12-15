@@ -1,16 +1,17 @@
 import { Button, Image, Input, Text, View } from "@tarojs/components";
 import Taro, { useDidShow } from "@tarojs/taro";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import SlidingNavigation from "../../components/SlidingNavigation";
 import { usePageShare } from "../../hooks/usePageShare";
-import { initCardExchangeCloud } from "../../services/cardExchangeCloud";
+import { wxCloud } from "../../services/cloud";
 import { getCharacterArtwork, getCharacterCardImage } from "../CardCharacterAssociation/avatars";
 import catalog from "./catalog.json";
 import styles from "./index.module.less";
 
-type State = { chances: number; lastDaily: string; lastAd: string; lastShare: string; ownedIds: string[]; wildcards: number; drawCount: number };
-type LeaderRow = { rank: number; name: string; rainbow: number; gold: number; purple: number; percentage: string };
-type Leaderboard = { leaders: LeaderRow[]; me: LeaderRow | null };
+type State = { _openid: string; chances: number; lastDaily: string; lastAd: string; lastShare: string; ownedIds: string[]; wildcards: number; drawCount: number };
+type LeaderRow = { isSelf: boolean; rank: number; name: string; rainbow: number; gold: number; purple: number; percentage: string };
+type Leaderboard = { leaders: LeaderRow[]; displayName: string };
+type LeaderCache = { scope: string; timestamp: number; data: Leaderboard };
 const leaderboardCacheKey = "shizhi_leaderboard_v1";
 const leaderboardCacheDuration = 12 * 60 * 60 * 1000;
 type Card = typeof catalog[number];
@@ -37,38 +38,73 @@ export default function Shizhi() {
   usePageShare({ title: "拾枝 · 集原神卡", path: "/pages/Shizhi/index", imageUrl: "https://img.remit.ee/i/DYXXbX99ju7W" });
   const [tab, setTab] = useState("draw");
   const [isAdmin, setIsAdmin] = useState(false);
-  const [leaderboard, setLeaderboard] = useState<Leaderboard | null>(null);
+  const [state, setState] = useState<State | null>(null);
+  const copiesById = useMemo(() => {
+    const copies = new Map<string, number>();
+    for (const id of state?.ownedIds ?? []) copies.set(id, (copies.get(id) ?? 0) + 1);
+    return copies;
+  }, [state?.ownedIds]);
+  const scope = useMemo(() => {
+    if (!isAdmin || !state) return "";
+    const counts = rarityGroups.map(group => group.cards.reduce((sum, card) => sum + Number(copiesById.has(card.id)), 0));
+    return [state._openid, ...counts, Number(state.wildcards > 0)].join(":");
+  }, [isAdmin, state, copiesById]);
+  const [cache, setCache] = useState<LeaderCache | null>(null);
+  const leaderboard = cache?.scope === scope ? cache.data : null;
+  const leaderLock = useRef(false);
+  const storeLeaderboard = (entry: LeaderCache) => {
+    setCache(entry);
+    try { Taro.setStorageSync(leaderboardCacheKey, entry); }
+    catch (e) { console.warn("排行榜缓存写入失败", e); }
+  };
   const [leaderLoading, setLeaderLoading] = useState(false);
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
   const [savingName, setSavingName] = useState(false);
   const loadLeaderboard = async (force = false) => {
-    if (leaderLoading) return;
+    if (!scope || leaderLock.current) return;
+    if (!force) {
+      let cached = cache;
+      if (!cached) {
+        try { cached = Taro.getStorageSync<LeaderCache>(leaderboardCacheKey) || null; }
+        catch (e) { console.warn("排行榜缓存读取失败", e); }
+      }
+      const age = Date.now() - (cached?.timestamp ?? 0);
+      if (cached?.scope === scope && Array.isArray(cached.data?.leaders) && age >= 0 && age < leaderboardCacheDuration) {
+        setCache(cached);
+        return;
+      }
+    }
+    leaderLock.current = true;
     setLeaderLoading(true);
     try {
-      const cached = Taro.getStorageSync(leaderboardCacheKey);
-      if (!force && cached?.data && Date.now() - cached.timestamp < leaderboardCacheDuration && Date.now() >= cached.timestamp) {
-        setLeaderboard(cached.data); return;
-      }
-      if (!initCardExchangeCloud()) throw new Error("云服务不可用");
-      const response = await (globalThis as any).wx.cloud.callFunction({ name: "shizhiLeaderboard", data: { action: "get" } });
+      if (!wxCloud) throw new Error("云服务不可用");
+      const response = await wxCloud.callFunction({ name: "shizhiLeaderboard", data: { action: "get" } });
       if (!Array.isArray(response.result?.leaders)) throw new Error("排行榜返回异常");
-      setLeaderboard(response.result);
-      Taro.setStorageSync(leaderboardCacheKey, { timestamp: Date.now(), data: response.result });
-    } catch (e) { console.warn("排行榜加载失败", e); setLeaderboard({ leaders: [], me: null }); }
-    finally { setLeaderLoading(false); }
+      storeLeaderboard({ scope, timestamp: Date.now(), data: response.result });
+    } catch (e) {
+      console.warn("排行榜加载失败", e);
+      Taro.showToast({ title: "排行榜加载失败", icon: "none" });
+    } finally { leaderLock.current = false; setLeaderLoading(false); }
   };
   const saveName = async () => {
-    if (savingName) return;
+    if (savingName || leaderLock.current || !cache || !leaderboard) return;
+    const name = nameDraft.trim();
+    if (name === leaderboard.displayName) { setEditingName(false); return; }
     setSavingName(true);
     Taro.showLoading({ title: "正在保存", mask: true });
     let saveError = "";
     try {
-      if (!initCardExchangeCloud()) throw new Error("云服务不可用");
-      await (globalThis as any).wx.cloud.callFunction({ name: "shizhiLeaderboard", data: { action: "saveName", name: nameDraft } });
-      Taro.removeStorageSync(leaderboardCacheKey);
+      if (!wxCloud) throw new Error("云服务不可用");
+      const { result } = await wxCloud.callFunction({ name: "shizhiLeaderboard", data: { action: "saveName", name } });
       setEditingName(false);
-      await loadLeaderboard(true);
+      if (typeof result?.rowName === "string" && leaderboard.leaders.every(row => typeof row.isSelf === "boolean")) {
+        const leaders = leaderboard.leaders.map(row => row.isSelf ? { ...row, name: result.rowName } : row);
+        storeLeaderboard({ ...cache, data: { leaders, displayName: name } });
+      } else {
+        // 兼容尚未更新的云函数。
+        await loadLeaderboard(true);
+      }
     } catch (e) { saveError = (e as Error)?.message || "保存失败"; }
     finally { Taro.hideLoading(); setSavingName(false); }
     if (saveError) Taro.showToast({ title: saveError, icon: "none" });
@@ -96,10 +132,9 @@ export default function Shizhi() {
   const [exchangeAnimationId, setExchangeAnimationId] = useState<string | null>(null);
   const [exchangeRevealed, setExchangeRevealed] = useState(false);
   const [previewWildcard, setPreviewWildcard] = useState(false);
-  const [state, setState] = useState<State | null>(null);
   const [today, setToday] = useState("");
   const displayedWildcards = state?.wildcards ?? 0;
-  const isDisplayOwned = (card: Card) => Boolean(state?.ownedIds.includes(card.id));
+  const isDisplayOwned = (card: Card) => copiesById.has(card.id);
   const [result, setResult] = useState<{ card: Card; duplicate?: boolean; wildcard?: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
   const [adBusy, setAdBusy] = useState(false);
@@ -124,13 +159,12 @@ export default function Shizhi() {
     const isShareClaim = data.action === "claim" && data.source === "share";
     if (!isShareClaim) Taro.showLoading({ title: loadingTitle, mask: true });
     try {
-      if (!initCardExchangeCloud()) throw new Error("云服务不可用");
-      const response = await (globalThis as any).wx.cloud.callFunction({ name: "shizhi", data });
+      if (!wxCloud) throw new Error("云服务不可用");
+      const response = await wxCloud.callFunction({ name: "shizhi", data });
       const value = response.result;
       if (!value?.state || !value.today) throw new Error("用户信息返回异常");
       setState(value.state); setToday(value.today); setIsAdmin(value.isAdmin === true);
       if (value.isAdmin !== true) setTab(current => current === "leaderboard" ? "draw" : current);
-      if (data.action === "draw" || data.action === "exchange") Taro.removeStorageSync(leaderboardCacheKey);
       if (value.result && data.action === "draw") {
         const drawnCard = catalog.find((card) => card.id === value.result.card?.id);
         setResult({ ...value.result, card: drawnCard || { id: String(value.result.card?.id || ""), name: value.result.wildcard ? "万能卡" : "未知角色", englishName: "", rarity: value.result.wildcard ? "rainbow" : value.result.card?.rarity || "purple" } });
@@ -181,18 +215,25 @@ export default function Shizhi() {
         <Button className={`${styles.primary} ${!state || !!error || busy || adBusy || !state.chances ? styles.primaryDisabled : ""}`} hoverClass={styles.primaryPressed} onClick={() => { if (state && !error && !busy && !adBusy && state.chances) void call({ action: "draw" }); }}><Text className={styles.drawButtonTitle}>拾枝</Text><Text className={styles.drawButtonCount}>剩余 {state?.chances ?? 0} 次</Text></Button>
       </View>
       <View className={styles.tasks}><View className={styles.sectionHeading}><View className={styles.sectionMarker} /><Text className={styles.sectionTitle}>每日任务</Text></View><View className={styles.task}><View><Text className={styles.taskTitle}>每日签到 · 拾枝次数+1</Text></View><Button className={styles.taskButton} disabled={!state || !!error || busy || adBusy || state.lastDaily === today} onClick={() => call({ action: "claim", source: "daily" })}>{state?.lastDaily === today && today ? "已领取" : "领取"}</Button></View><View className={styles.task}><View><Text className={styles.taskTitle}>转发小程序 · 拾枝次数+1</Text></View><Button className={styles.taskButton} openType="share" disabled={!state || !!error || busy || adBusy || state.lastShare === today} onClick={() => { void call({ action: "claim", source: "share" }); }}>{state?.lastShare === today && today ? "已领取" : "转发"}</Button></View><View className={styles.task}><View><Text className={styles.taskTitle}>观看广告 · 拾枝次数+1</Text></View><Button className={styles.taskButton} disabled={!state || !!error || busy || adBusy || state.lastAd === today} onClick={watchAd}>{state?.lastAd === today && today ? "已领取" : adBusy ? "加载中" : "观看"}</Button></View></View>
-    </> : tab === "leaderboard" && isAdmin ? <View className={styles.leaderboard}>
-      <View className={styles.leaderNotice}><Text className={styles.leaderNoticeIcon}>✦</Text><Text>数据存在一定延迟</Text></View>
+    </> : tab === "leaderboard" && isAdmin ? <View>
+      <View className={styles.leaderNotice}>
+        <Text className={styles.leaderNoticeIcon}>✦</Text><Text>数据存在一定延迟</Text>
+        {!leaderLoading && typeof leaderboard?.displayName === "string" && <View className={styles.editName} onClick={() => {
+          setNameDraft(leaderboard.displayName);
+          setEditingName(true);
+        }}>
+          <Text>修改昵称</Text><Text className={`iconfont ${styles.editNameIcon}`}>{"\ue663"}</Text>
+        </View>}
+      </View>
       {leaderLoading && !leaderboard ? <View className={styles.leaderMessage}>加载中…</View> : leaderboard?.leaders.length ? <View className={styles.leaderList}>{leaderboard.leaders.map(row => <View className={styles.leaderRow} key={row.rank}><View className={styles.leaderIdentity}><Text className={`${styles.rank} ${row.rank <= 3 ? styles[`top${row.rank}`] : ""}`}>{row.rank}</Text><Text className={styles.leaderName}>{row.name}</Text></View><View className={styles.leaderTag}><Text>{row.rainbow}</Text><Text>{row.gold}</Text><Text>{row.purple}</Text></View><Text className={styles.leaderPercent}>{row.percentage}%</Text></View>)}</View> : <View className={styles.leaderMessage}>暂无排行数据</View>}
-      {leaderboard?.me && <View className={styles.myLeader}><View className={styles.leaderRow}><View className={styles.leaderIdentity}><Text className={`${styles.rank} ${leaderboard.me.rank <= 3 ? styles[`top${leaderboard.me.rank}`] : ""}`}>{leaderboard.me.rank}</Text><View className={styles.editName} onClick={() => { setNameDraft(leaderboard.me?.name.startsWith("微信用户 ") ? "" : leaderboard.me?.name || ""); setEditingName(true); }}><Text className={styles.leaderName}>{leaderboard.me.name}</Text><Text className={`iconfont ${styles.editNameIcon}`} aria-label="修改名字">{"\ue663"}</Text></View></View><View className={styles.leaderTag}><Text>{leaderboard.me.rainbow}</Text><Text>{leaderboard.me.gold}</Text><Text>{leaderboard.me.purple}</Text></View><Text className={styles.leaderPercent}>{leaderboard.me.percentage}%</Text></View></View>}
       {editingName && <View className={`${styles.previewMask} ${styles.nameMask}`} onClick={() => !savingName && setEditingName(false)}><View className={styles.nameDialog} onClick={event => event.stopPropagation()}><Input className={styles.nameInput} focus value={nameDraft} maxlength={10} placeholder="留空使用默认名字" onInput={event => setNameDraft(event.detail.value)} /><Button className={styles.nameSave} onClick={() => void saveName()} disabled={savingName}>保存</Button></View></View>}
-    </View> : <View className={styles.collection}><View className={styles.groups}>{rarityGroups.map(group => <View key={group.key} className={styles.grid}>{group.key === "rainbow" && <View className={`${styles.card} ${styles.wildcardTile} ${styles.rainbow} ${!displayedWildcards ? styles.unowned : ""}`} onClick={() => setPreviewWildcard(true)}>{displayedWildcards > 1 && <Text className={styles.cardCount}>{displayedWildcards - 1}</Text>}<Image className={styles.wildcardTileArtwork} src="https://img.remit.ee/i/td1og5N6V6CU" mode="aspectFill" /><View className={styles.cardLabel}><Text className={styles.cardName}>万能卡</Text></View></View>}{group.cards.map(card => { const copies = state?.ownedIds.filter((id) => id === card.id).length ?? 0; const owned = isDisplayOwned(card); const avatar = getCardImage(card); return <View key={card.id} className={`${styles.card} ${styles[card.rarity]} ${!owned ? styles.unowned : ""}`} onClick={() => { setExchangeAnimationId(null); setPreviewCard(card); }}>{copies > 1 && <Text className={styles.cardCount}>{copies - 1}</Text>}{avatar ? <Image className={`${styles.avatar} ${hasCardArtwork(card) ? styles.artwork : ""} ${hasPaddedArtwork(card) ? styles.paddedArtwork : ""}`} src={avatar} mode="aspectFit" lazyLoad /> : <View className={styles.avatarFallback}>{card.name.slice(0, 1)}</View>}<View className={`${styles.cardLabel} ${styles.nameWindow} ${nameOffsets[card.id] ? styles.nameWindowScrolling : ""} shizhi-name-window`} data-id={card.id}><View className={`${styles.cardName} shizhi-name-text ${nameOffsets[card.id] ? styles.nameScrolling : ""}`} data-id={card.id} style={nameOffsets[card.id] ? { "--name-offset": `-${nameOffsets[card.id]}px` } as React.CSSProperties : undefined}>{card.name}</View></View></View>; })}</View>)}</View></View>}
+    </View> : <View className={styles.collection}><View className={styles.groups}>{rarityGroups.map(group => <View key={group.key} className={styles.grid}>{group.key === "rainbow" && <View className={`${styles.card} ${styles.wildcardTile} ${styles.rainbow} ${!displayedWildcards ? styles.unowned : ""}`} onClick={() => setPreviewWildcard(true)}>{displayedWildcards > 1 && <Text className={styles.cardCount}>{displayedWildcards - 1}</Text>}<Image className={styles.wildcardTileArtwork} src="https://img.remit.ee/i/td1og5N6V6CU" mode="aspectFill" /><View className={styles.cardLabel}><Text className={styles.cardName}>万能卡</Text></View></View>}{group.cards.map(card => { const copies = copiesById.get(card.id) ?? 0; const owned = copies > 0; const avatar = getCardImage(card); return <View key={card.id} className={`${styles.card} ${styles[card.rarity]} ${!owned ? styles.unowned : ""}`} onClick={() => { setExchangeAnimationId(null); setPreviewCard(card); }}>{copies > 1 && <Text className={styles.cardCount}>{copies - 1}</Text>}{avatar ? <Image className={`${styles.avatar} ${hasCardArtwork(card) ? styles.artwork : ""} ${hasPaddedArtwork(card) ? styles.paddedArtwork : ""}`} src={avatar} mode="aspectFit" lazyLoad /> : <View className={styles.avatarFallback}>{card.name.slice(0, 1)}</View>}<View className={`${styles.cardLabel} ${styles.nameWindow} ${nameOffsets[card.id] ? styles.nameWindowScrolling : ""} shizhi-name-window`} data-id={card.id}><View className={`${styles.cardName} shizhi-name-text ${nameOffsets[card.id] ? styles.nameScrolling : ""}`} data-id={card.id} style={nameOffsets[card.id] ? { "--name-offset": `-${nameOffsets[card.id]}px` } as React.CSSProperties : undefined}>{card.name}</View></View></View>; })}</View>)}</View></View>}
     {previewWildcard && <View className={styles.previewMask} catchMove onTouchMove={(event) => { event.stopPropagation(); event.preventDefault(); }} onClick={() => setPreviewWildcard(false)}><View className={styles.previewContent} onClick={(event) => event.stopPropagation()}><View className={`${styles.drawCard} ${styles.previewCard} ${styles.wildcardCard} ${!displayedWildcards ? styles.previewWildcardUnowned : ""}`}><Image className={styles.wildcardArtwork} src="https://img.remit.ee/i/td1og5N6V6CU" mode="aspectFill" /><View className={styles.resultLabel}><Text className={styles.resultName}>万能卡</Text></View><Text className={styles.hint}>可兑换未满额的卡牌</Text></View></View></View>}
     {previewCard && <View className={styles.previewMask} catchMove onTouchMove={(event) => { event.stopPropagation(); event.preventDefault(); }} onClick={() => { setPreviewCard(null); setExchangeAnimationId(null); }}>
       <View className={styles.previewContent} onClick={(event) => event.stopPropagation()}>
         <PreviewCardFace card={previewCard} owned={exchangeAnimationId === previewCard.id ? exchangeRevealed : isDisplayOwned(previewCard)} className={exchangeAnimationId === previewCard.id ? styles.exchangeTurning : ""} onAnimationEnd={exchangeAnimationId === previewCard.id ? () => setExchangeAnimationId(null) : undefined} />
         <Text className={styles.previewNumber}>#{previewCard.id}</Text>
-        <View className={styles.previewAction}>{displayedWildcards > 0 && (state?.ownedIds.filter((id) => id === previewCard.id).length ?? 0) < cardLimit(previewCard) && <Button className={styles.exchange} disabled={busy || adBusy || !!error} onClick={() => call({ action: "exchange", cardId: previewCard.id })}>万能卡兑换</Button>}</View>
+        <View className={styles.previewAction}>{displayedWildcards > 0 && (copiesById.get(previewCard.id) ?? 0) < cardLimit(previewCard) && <Button className={styles.exchange} disabled={busy || adBusy || !!error} onClick={() => call({ action: "exchange", cardId: previewCard.id })}>万能卡兑换</Button>}</View>
       </View>
     </View>}
     <SlidingNavigation
