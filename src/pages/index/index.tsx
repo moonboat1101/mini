@@ -6,7 +6,7 @@ import pokeballIcon from "../../assets/icons/pokeball.svg";
 
 import styles from "./index.module.less";
 
-const REPO_URL = "https://github.com/moonboat1101/moonboat-mini";
+const REPO_URL = "https://github.com/moonboat1101/mini";
 const PROFILE_SMALL = "/assets/profile_small.jpg";
 const SCRIPT_RECORD_HERO =
   "https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEaEnhqkZt-maeNLw-MbRC7GTcieiemvwACMSEAAmiKkVQEP-RhE-beCz0E.png";

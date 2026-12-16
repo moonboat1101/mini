@@ -1,0 +1,310 @@
+[
+  {
+    "id": "magician",
+    "name": "魔法师",
+    "image": "https://patchwiki.biligame.com/images/ys/8/8f/13zuc1pn9n7c42kniz2woqfxhivdtbu.png",
+    "characters": {
+      "pyro": ["尼可", "林尼", "香菱", "烟绯"],
+      "hydro": ["爱诺", "达达利亚", "行秋", "珊瑚宫心海"],
+      "anemo": ["鹿野院平藏", "珐露珊"],
+      "electro": ["菲林斯", "丽莎", "菲谢尔", "八重神子", "多莉"],
+      "dendro": ["奈芙尔", "艾梅莉埃", "瑶瑶", "艾尔海森"],
+      "cryo": [],
+      "geo": ["云堇"]
+    }
+  },
+  {
+    "id": "priestess",
+    "name": "女祭司",
+    "image": "https://patchwiki.biligame.com/images/ys/8/8a/0fleosuldjbz2bqgrsmi53salnzg6da.png",
+    "characters": {
+      "pyro": ["尼可", "烟绯"],
+      "hydro": ["芙宁娜", "夜兰", "珊瑚宫心海"],
+      "anemo": ["琳妮特", "闲云", "梦见月瑞希", "珐露珊"],
+      "electro": ["丽莎", "菲谢尔", "八重神子"],
+      "dendro": ["奈芙尔", "艾梅莉埃"],
+      "cryo": ["茜特菈莉", "七七", "莱依拉"],
+      "geo": ["干织", "兹白"]
+    }
+  },
+  {
+    "id": "empress",
+    "name": "女皇",
+    "image": "https://patchwiki.biligame.com/images/ys/3/31/kmhsse6d0gyciz3890res46ajenkvbt.png",
+    "characters": {
+      "pyro": ["玛薇卡", "香菱", "迪希雅"],
+      "hydro": ["爱诺", "坎蒂丝"],
+      "anemo": ["琴"],
+      "electro": ["伊安珊", "菲谢尔", "刻晴", "北斗", "雷电将军"],
+      "dendro": [],
+      "cryo": ["迪奥娜", "甘雨", "神里绫华"],
+      "geo": ["娜维娅", "干织"]
+    }
+  },
+  {
+    "id": "emperor",
+    "name": "皇帝",
+    "image": "https://patchwiki.biligame.com/images/ys/2/2b/gt5562dyp63ep0p1yursgpeih1zqnx1.png",
+    "characters": {
+      "pyro": [],
+      "hydro": ["神里绫人", "珊瑚宫心海"],
+      "anemo": ["伊法", "珐露珊"],
+      "electro": ["雷泽", "九条裟罗", "赛索斯"],
+      "dendro": ["纳西妲", "艾尔海森"],
+      "cryo": ["爱可菲", "莱欧斯利"],
+      "geo": ["凝光", "五郎"]
+    }
+  },
+  {
+    "id": "hierophant",
+    "name": "圣职者",
+    "image": "https://patchwiki.biligame.com/images/ys/f/f2/3ryl7lobz6ew2ov3eht8fkhblnjgtia.png",
+    "characters": {
+      "pyro": [],
+      "hydro": ["希格雯"],
+      "anemo": ["琴"],
+      "electro": ["伊安珊", "久岐忍"],
+      "dendro": ["菈乌玛", "白术", "瑶瑶", "提纳里"],
+      "cryo": ["夏洛蒂", "爱可菲", "米卡", "申鹤"],
+      "geo": ["凝光", "钟离"]
+    }
+  },
+  {
+    "id": "lovers",
+    "name": "恋人",
+    "image": "https://patchwiki.biligame.com/images/ys/c/cc/mu2d7a34ehgeoqxcq3u1tvskmh6skup.png",
+    "characters": {
+      "pyro": ["林尼", "香菱", "宵宫"],
+      "hydro": ["爱诺", "少女", "玛拉妮", "希格雯", "妮露"],
+      "anemo": ["梦见月瑞希"],
+      "electro": ["伊安珊", "八重神子"],
+      "dendro": ["绮良良", "提纳里", "卡维"],
+      "cryo": ["甘雨", "神里绫华"],
+      "geo": ["希诺宁", "娜维娅", "诺艾尔"]
+    }
+  },
+  {
+    "id": "chariot",
+    "name": "战车",
+    "image": "https://patchwiki.biligame.com/images/ys/2/2b/37u1ixmqplrcha0xv2994ab7xrp744s.png",
+    "characters": {
+      "pyro": ["夏沃蕾", "班尼特", "安柏", "嘉明", "宵宫", "托马", "迪希雅"],
+      "hydro": ["达达利亚", "夜兰"],
+      "anemo": ["恰斯卡", "法尔伽", "魈", "闲云"],
+      "electro": ["克洛琳德", "雷泽", "刻晴", "北斗", "九条裟罗", "赛索斯"],
+      "dendro": [],
+      "cryo": ["菲米尼", "米卡"],
+      "geo": ["卡齐娜", "希诺宁", "干织", "诺艾尔", "钟离", "兹白", "荒泷一斗", "五郎"]
+    }
+  },
+  {
+    "id": "strength",
+    "name": "力量",
+    "image": "https://patchwiki.biligame.com/images/ys/8/89/jl5xwjp6en6umgfb4cikiobjn074b9l.png",
+    "characters": {
+      "pyro": ["空/荧", "玛薇卡", "夏沃蕾", "辛焱", "托马", "迪希雅"],
+      "hydro": ["空/荧"],
+      "anemo": ["空/荧", "琴", "法尔伽"],
+      "electro": ["空/荧", "伊涅芙", "欧洛伦", "瓦雷莎", "克洛琳德", "雷泽", "北斗", "赛索斯"],
+      "dendro": ["空/荧", "菈乌玛", "柯莱"],
+      "cryo": ["空/荧", "申鹤"],
+      "geo": ["空/荧", "叶洛亚", "诺艾尔", "荒泷一斗", "五郎"]
+    }
+  },
+  {
+    "id": "hermit",
+    "name": "隐者",
+    "image": "https://patchwiki.biligame.com/images/ys/e/e1/f3xjpqr2ip40rckk09dvin30p9g2cji.png",
+    "characters": {
+      "pyro": ["尼可", "迪卢克"],
+      "hydro": ["少女", "那维莱特", "行秋", "神里绫人"],
+      "anemo": ["温迪", "砂糖", "布伦妮", "魈", "闲云", "枫原万叶", "早柚", "珐露珊"],
+      "electro": ["菲林斯", "瓦雷莎", "丽莎"],
+      "dendro": ["奈芙尔", "基尼奇", "白术", "艾尔海森"],
+      "cryo": ["茜特菈莉", "菲米尼", "莱依拉"],
+      "geo": ["阿贝多"]
+    }
+  },
+  {
+    "id": "wheel-of-fortune",
+    "name": "命运之轮",
+    "image": "https://patchwiki.biligame.com/images/ys/f/f7/htweat0luikgoeq4fzgdwks6mnw3cb0.png",
+    "characters": {
+      "pyro": ["林尼", "可莉", "班尼特", "安柏", "嘉明"],
+      "hydro": ["玛拉妮"],
+      "anemo": ["雅珂达", "伊法", "温迪", "法尔伽", "蓝砚", "枫原万叶"],
+      "electro": ["北斗", "赛索斯"],
+      "dendro": ["基尼奇", "绮良良", "柯莱"],
+      "cryo": ["夏洛蒂", "菲米尼", "爱可菲", "莱欧斯利", "米卡", "罗莎莉亚"],
+      "geo": ["莉奈娅", "钟离", "云堇"]
+    }
+  },
+  {
+    "id": "justice",
+    "name": "正义",
+    "image": "https://patchwiki.biligame.com/images/ys/e/ed/s6a6rtsuz8espbvfykbuf9f80srea13.png",
+    "characters": {
+      "pyro": ["空/荧", "夏沃蕾", "迪卢克", "烟绯", "托马", "迪希雅"],
+      "hydro": ["空/荧", "芙宁娜", "坎蒂丝"],
+      "anemo": ["空/荧", "恰斯卡", "琴", "砂糖", "布伦妮", "鹿野院平藏"],
+      "electro": ["空/荧", "瓦雷莎", "克洛琳德", "刻晴", "雷电将军", "八重神子", "九条裟罗", "久岐忍", "赛诺"],
+      "dendro": ["空/荧"],
+      "cryo": ["空/荧", "夏洛蒂", "凯亚", "罗莎莉亚", "优菈", "重云", "甘雨"],
+      "geo": ["空/荧"]
+    }
+  },
+  {
+    "id": "hanged-man",
+    "name": "倒吊人",
+    "image": "https://patchwiki.biligame.com/images/ys/9/9c/s9wbsoopukkpfdcrsmrvik3rnzw929b.png",
+    "characters": {
+      "pyro": ["胡桃", "托马"],
+      "hydro": ["行秋"],
+      "anemo": [],
+      "electro": ["菲林斯", "欧洛伦"],
+      "dendro": ["菈乌玛", "纳西妲"],
+      "cryo": ["米卡", "凯亚", "优菈", "七七", "重云"],
+      "geo": ["钟离"]
+    }
+  },
+  {
+    "id": "death",
+    "name": "死神",
+    "image": "https://patchwiki.biligame.com/images/ys/e/ea/slesdme0ehewgzk4xi8annqv9xnutjc.png",
+    "characters": {
+      "pyro": ["尼可", "玛薇卡", "阿蕾奇诺", "迪卢克", "胡桃"],
+      "hydro": ["少女", "希格雯"],
+      "anemo": ["魈", "流浪者"],
+      "electro": ["赛诺"],
+      "dendro": ["基尼奇"],
+      "cryo": ["丝柯克", "茜特菈莉", "罗莎莉亚", "七七"],
+      "geo": ["阿贝多", "五郎"]
+    }
+  },
+  {
+    "id": "temperance",
+    "name": "节制",
+    "image": "https://patchwiki.biligame.com/images/ys/4/43/i43wofne7kv0vj649u0kw4rznt7l5r1.png",
+    "characters": {
+      "pyro": ["夏沃蕾", "烟绯"],
+      "hydro": ["那维莱特", "行秋", "夜兰"],
+      "anemo": ["琳妮特", "布伦妮", "枫原万叶"],
+      "electro": ["久岐忍", "赛诺"],
+      "dendro": ["艾梅莉埃", "白术", "纳西妲", "艾尔海森", "提纳里"],
+      "cryo": ["莱欧斯利", "重云"],
+      "geo": ["凝光"]
+    }
+  },
+  {
+    "id": "devil",
+    "name": "魔鬼",
+    "image": "https://patchwiki.biligame.com/images/ys/2/20/oqn8x4qurscb00hpkr215yaqvy95x0d.png",
+    "characters": {
+      "pyro": ["阿蕾奇诺", "杜林"],
+      "hydro": ["神里绫人"],
+      "anemo": [],
+      "electro": ["久岐忍"],
+      "dendro": [],
+      "cryo": ["莱欧斯利", "凯亚"],
+      "geo": ["叶洛亚", "莉奈娅", "卡齐娜"]
+    }
+  },
+  {
+    "id": "tower",
+    "name": "塔",
+    "image": "https://patchwiki.biligame.com/images/ys/c/cc/lent5q2ayhjvst6yaf59d3voqhykomr.png",
+    "characters": {
+      "pyro": ["阿蕾奇诺", "迪卢克", "班尼特", "安柏"],
+      "hydro": ["达达利亚", "坎蒂丝"],
+      "anemo": ["恰斯卡", "流浪者"],
+      "electro": ["欧洛伦", "雷电将军", "九条裟罗"],
+      "dendro": ["柯莱", "卡维"],
+      "cryo": ["优菈", "申鹤", "甘雨", "神里绫华"],
+      "geo": ["叶洛亚", "凝光"]
+    }
+  },
+  {
+    "id": "star",
+    "name": "星",
+    "image": "https://patchwiki.biligame.com/images/ys/1/18/0rtfuz7a1l7gjbe7ne7jcnd4dp4prkb.png",
+    "characters": {
+      "pyro": ["空/荧", "可莉"],
+      "hydro": ["空/荧", "爱诺", "芙宁娜", "希格雯"],
+      "anemo": ["空/荧", "雅珂达", "伊法", "恰斯卡", "琳妮特", "法尔伽", "魈", "蓝砚", "早柚", "鹿野院平藏", "梦见月瑞希"],
+      "electro": ["空/荧", "伊涅芙", "多莉"],
+      "dendro": ["空/荧", "基尼奇", "绮良良", "纳西妲"],
+      "cryo": ["空/荧", "夏洛蒂", "莱依拉"],
+      "geo": ["空/荧", "娜维娅", "干织", "阿贝多", "云堇", "兹白"]
+    }
+  },
+  {
+    "id": "moon",
+    "name": "月亮",
+    "image": "https://patchwiki.biligame.com/images/ys/e/e7/6zcv9h5hmjxrlyj8f2soyk9hwsp10pr.png",
+    "characters": {
+      "pyro": ["林尼", "阿蕾奇诺"],
+      "hydro": ["少女", "夜兰", "神里绫人"],
+      "anemo": ["琳妮特", "砂糖", "闲云", "蓝砚", "早柚", "梦见月瑞希", "流浪者"],
+      "electro": ["伊涅芙", "菲林斯", "丽莎", "多莉"],
+      "dendro": ["菈乌玛", "艾梅莉埃", "瑶瑶", "绮良良"],
+      "cryo": ["丝柯克", "茜特菈莉", "菲米尼", "凯亚", "迪奥娜", "七七", "申鹤", "莱依拉"],
+      "geo": ["叶洛亚", "娜维娅", "兹白"]
+    }
+  },
+  {
+    "id": "sun",
+    "name": "太阳",
+    "image": "https://patchwiki.biligame.com/images/ys/4/4b/kn3wuvfsb7jsv6oph1hgiqq1o4xy1xd.png",
+    "characters": {
+      "pyro": ["玛薇卡", "可莉", "班尼特", "安柏", "香菱", "胡桃", "辛焱", "嘉明", "宵宫"],
+      "hydro": ["玛拉妮", "妮露"],
+      "anemo": ["伊法", "鹿野院平藏"],
+      "electro": ["伊安珊", "瓦雷莎", "菲谢尔"],
+      "dendro": ["瑶瑶"],
+      "cryo": ["迪奥娜"],
+      "geo": ["莉奈娅", "卡齐娜", "希诺宁", "荒泷一斗"]
+    }
+  },
+  {
+    "id": "judgement",
+    "name": "审判",
+    "image": "https://patchwiki.biligame.com/images/ys/3/36/lqryyy0dvp19yguof6lbiufjuienj9f.png",
+    "characters": {
+      "pyro": ["辛焱"],
+      "hydro": ["芙宁娜", "那维莱特", "坎蒂丝"],
+      "anemo": ["布伦妮", "流浪者"],
+      "electro": ["克洛琳德", "雷电将军", "赛诺"],
+      "dendro": ["奈芙尔"],
+      "cryo": ["丝柯克", "罗莎莉亚", "重云"],
+      "geo": []
+    }
+  },
+  {
+    "id": "world",
+    "name": "世界",
+    "image": "https://patchwiki.biligame.com/images/ys/1/10/8oq5n7hinvwhohjwmsjs40mcemmcgeo.png",
+    "characters": {
+      "pyro": ["空/荧", "嘉明", "宵宫"],
+      "hydro": ["空/荧", "玛拉妮", "那维莱特", "妮露"],
+      "anemo": ["空/荧", "雅珂达", "温迪", "砂糖", "枫原万叶"],
+      "electro": ["空/荧", "刻晴"],
+      "dendro": ["空/荧", "白术", "提纳里", "卡维"],
+      "cryo": ["空/荧", "爱可菲", "优菈", "神里绫华"],
+      "geo": ["空/荧", "卡齐娜", "希诺宁", "阿贝多"]
+    }
+  },
+  {
+    "id": "fool",
+    "name": "愚者",
+    "image": "https://patchwiki.biligame.com/images/ys/8/88/9szo5fszbzt93mmnnm0dcfvkppowraa.png",
+    "characters": {
+      "pyro": ["可莉", "胡桃", "辛焱"],
+      "hydro": ["达达利亚", "妮露"],
+      "anemo": ["雅珂达", "温迪", "蓝砚", "早柚"],
+      "electro": ["伊涅芙", "欧洛伦", "雷泽", "多莉"],
+      "dendro": ["柯莱", "卡维"],
+      "cryo": ["丝柯克", "迪奥娜"],
+      "geo": ["莉奈娅", "诺艾尔", "云堇", "荒泷一斗"]
+    }
+  }
+]

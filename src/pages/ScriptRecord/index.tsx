@@ -1,13 +1,8 @@
 import { View, Text, Image } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { useEffect, useLayoutEffect, useState } from "react";
-import {
-  PLAYER_PIC,
-  scriptGames,
-  wishlist,
-  type ScriptGame,
-  type WishlistGame,
-} from "./constants";
+import scriptPlayers from "../../constants/scriptPlayers.json";
+import scriptRecords from "../../constants/scriptRecords.json";
 import { usePageShare } from "../../hooks/usePageShare";
 
 import styles from "./index.module.less";
@@ -32,7 +27,7 @@ function splitPlayersByAvatar(
 ): { withPic: AvatarPlayer[]; withoutPic: string[] } {
   const withPic: AvatarPlayer[] = [];
   const withoutPic: string[] = [];
-  const playerOrder = Object.keys(PLAYER_PIC);
+  const playerOrder = Object.keys(picMap);
   const orderedPlayers = [...players].sort((a, b) => {
     const aIndex = playerOrder.indexOf(a);
     const bIndex = playerOrder.indexOf(b);
@@ -53,7 +48,7 @@ type PlayersRowProps = {
 };
 
 function PlayersRow({ players, variant }: PlayersRowProps) {
-  const { withPic, withoutPic } = splitPlayersByAvatar(players, PLAYER_PIC);
+  const { withPic, withoutPic } = splitPlayersByAvatar(players, scriptPlayers);
   return (
     <View className={variant === "card" ? styles.cardPlayersRow : styles.modalPlayersRow}>
       {withPic.length ? (
@@ -124,9 +119,36 @@ function RecapBox({ recap }: { recap: string }) {
 }
 
 type FilterType = "time" | "rating" | "wishlist";
+type WishlistGame = {
+  status: "wishlist";
+  name: string;
+  genre: string;
+  description: string;
+  playerCount: number;
+  durationHours: number;
+  coverUrl: string;
+};
+
+type ScriptGame = {
+  status: "played";
+  name: string;
+  playedMonth: string;
+  description: string;
+  personalScore: number;
+  teamAverageScore?: number;
+  coverUrl: string;
+  notes?: string;
+  recap?: string;
+  role?: string;
+  dm?: string;
+  players?: string[];
+};
+
 type ScriptListItem = ScriptGame | WishlistGame;
 
-const byTime = [...scriptGames].sort((a, b) => {
+const records = scriptRecords as ScriptListItem[];
+const wishlist = records.filter(item => item.status === "wishlist");
+const byTime = records.filter(item => item.status === "played").sort((a, b) => {
   const [yearA, monthA] = a.playedMonth.split(".").map(Number);
   const [yearB, monthB] = b.playedMonth.split(".").map(Number);
   return yearB - yearA || monthB - monthA;
@@ -146,11 +168,11 @@ export default function ScriptRecord() {
   const [activeItem, setActiveItem] = useState<ScriptListItem | null>(null);
   const [coverPreviewOpen, setCoverPreviewOpen] = useState(false);
   const [dmFullWidth, setDmFullWidth] = useState<boolean | null>(null);
-  const dmLayoutReady = !activeItem || !("playedMonth" in activeItem)
+  const dmLayoutReady = !activeItem || activeItem.status !== "played"
     || !activeItem.dm?.trim() || dmFullWidth !== null;
 
   useLayoutEffect(() => {
-    if (!activeItem || !("playedMonth" in activeItem) || !activeItem.dm?.trim()) return;
+    if (!activeItem || activeItem.status !== "played" || !activeItem.dm?.trim()) return;
     let cancelled = false;
     Taro.nextTick(() => {
       if (cancelled) return;
@@ -188,7 +210,7 @@ export default function ScriptRecord() {
   const visibleList: ScriptListItem[] = lists[filterType];
 
   const renderCardMeta = (item: ScriptListItem) => {
-    if ("durationHours" in item) {
+    if (item.status === "wishlist") {
       return (
         <>
           {item.durationHours ? (
@@ -217,7 +239,7 @@ export default function ScriptRecord() {
   };
 
   const renderModalMeta = (item: ScriptListItem) => {
-    const meta = "durationHours" in item
+    const meta = item.status === "wishlist"
       ? [
           { label: "人数", value: item.playerCount ? `${item.playerCount}人` : "" },
           { label: "时长", value: item.durationHours ? `${Math.ceil(item.durationHours)}h` : "待补充" },
@@ -278,13 +300,13 @@ export default function ScriptRecord() {
           <View className={styles.cardHeaderRight}>{renderCardMeta(item)}</View>
         </View>
 
-        {"playedMonth" in item && item.players?.length ? (
+        {item.status === "played" && item.players?.length ? (
           <PlayersRow variant="card" players={item.players} />
         ) : null}
 
         <Text
           className={`${styles.description} ${
-            "playedMonth" in item && item.players?.length
+            item.status === "played" && item.players?.length
               ? styles.descriptionPreview
               : styles.descriptionPreviewFull
           }`}
@@ -332,7 +354,7 @@ export default function ScriptRecord() {
                 ) : <View className={styles.modalCover} />}
                 <View className={styles.modalTopMeta}>
                   <Text className={styles.modalTitle}>{activeItem.name?.trim() || "未命名剧本"}</Text>
-                  {"playedMonth" in activeItem && activeItem.players?.length ? (
+                  {activeItem.status === "played" && activeItem.players?.length ? (
                     <PlayersRow variant="modal" players={activeItem.players} />
                   ) : null}
                   {renderModalMeta(activeItem)}
@@ -344,13 +366,13 @@ export default function ScriptRecord() {
               <View className={styles.modalSectionTitle}><View className={styles.sectionTitleBar} /><Text>简介</Text></View>
               <Paragraphs text={activeItem.description?.trim() || "暂无简介"} />
 
-              {"playedMonth" in activeItem && activeItem.notes?.trim() ? (
+              {activeItem.status === "played" && activeItem.notes?.trim() ? (
                 <View className={styles.modalNoteBlock}>
                   <View className={styles.modalSectionTitle}><View className={styles.sectionTitleBar} /><Text>备注</Text></View>
                   <Paragraphs text={activeItem.notes} />
                 </View>
               ) : null}
-              {"playedMonth" in activeItem && activeItem.recap?.trim() ? (
+              {activeItem.status === "played" && activeItem.recap?.trim() ? (
                 <RecapBox recap={activeItem.recap} />
               ) : null}
             </View>

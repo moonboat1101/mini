@@ -1,9 +1,9 @@
 import { AdCustom, Button, Image, Text, View } from "@tarojs/components";
 import { useState } from "react";
-import catalog from "../../constants/genshinCatalog.json";
+import catalog from "../../constants/genshinCharacters.json";
 import { getCharacterAvatar } from "../../utils/characterAvatars";
-import { cardCatalog } from "../CardExchangeMarket/mockData";
-import { cardCharacterAssociations, ElementId, elements } from "./data";
+import cardCatalog from "../../constants/genshinTarot.json";
+import { type ElementId, elements } from "./data";
 import { getDefaultMonthlyElements } from "./monthlyElements";
 import marketStyles from "../CardExchangeMarket/index.module.less";
 import styles from "./index.module.less";
@@ -60,7 +60,7 @@ export default function CardCharacterAssociation() {
         <Text className={styles.cardName}>{card.name}</Text>
       </View>
       <View className={styles.rows}>{visibleElements.map((element) => {
-        const names = sortCharactersByRarityAndRecency(cardCharacterAssociations[card.id][element.id]);
+        const names = sortCharactersByRarityAndRecency(card.characters[element.id] ?? []);
         return <View key={element.id} className={styles.elementRow} style={{ backgroundColor: element.background }}>
           <ElementIcon element={element} />
           <View className={styles.characters}>{names.map((name) => <CharacterAvatar key={name} name={name} />)}</View>

@@ -1,9 +1,9 @@
 import { Image, Text, View } from "@tarojs/components";
-import { CardCatalogItem } from "../../mockData";
+import type cardCatalog from "../../../../constants/genshinTarot.json";
 import styles from "./index.module.less";
 
 type CardTileProps = {
-  card: CardCatalogItem;
+  card: (typeof cardCatalog)[number];
   cornerLabel?: string;
   selected?: boolean;
   plain?: boolean;

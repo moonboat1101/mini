@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
-import type catalogData from "../src/constants/genshinCatalog.json";
+import type catalogData from "../src/constants/genshinCharacters.json";
 
 function writeCatalog(service: string, rows: object[]) {
   const file = resolve(__dirname, "../cloudfunctions", service, "catalog.json");
@@ -11,7 +11,7 @@ function writeCatalog(service: string, rows: object[]) {
 }
 
 export function syncCatalog(): Plugin {
-  const source = resolve(__dirname, "../src/constants/genshinCatalog.json");
+  const source = resolve(__dirname, "../src/constants/genshinCharacters.json");
   return {
     name: "sync-cloud-catalogs",
     buildStart() {

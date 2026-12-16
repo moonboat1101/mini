@@ -7,7 +7,7 @@ import CardCharacterAssociation from "../CardCharacterAssociation";
 import CardRarityRanking from "../CardRarityRanking";
 import CardTile from "./components/CardTile";
 import MembershipTag from "./components/MembershipTag";
-import { cardCatalog, getCardById } from "./mockData";
+import cardCatalog from "../../constants/genshinTarot.json";
 import { getCardExchangeProfile } from "./profileStore";
 import {
   type CardExchangeServerFilter,
@@ -26,6 +26,7 @@ type ServerFilter = CardExchangeServerFilter;
 type RefreshMarket = () => Promise<void>;
 // 云函数每页最多返回 20 条展示数据；比原先 10 条少一半翻页与云函数调用。
 const PAGE_SIZE = 20;
+const getCardById = (id: string) => cardCatalog.find(card => card.id === id) ?? cardCatalog[0];
 const MARKET_AD_UNIT_ID = "adunit-2a8fb17005927eb1";
 const getServerType = (uid: string): ServerType => {
   if (/^[1-4]\d{8}$/.test(uid)) return "official";

@@ -1,7 +1,7 @@
 import { AdCustom, Image, Text, View } from "@tarojs/components";
 import { useEffect, useState } from "react";
 import { getCardRarityRanking } from "../../services/cardExchangeCloud";
-import { cardCatalog } from "../CardExchangeMarket/mockData";
+import cardCatalog from "../../constants/genshinTarot.json";
 import { getCardExchangeProfile } from "../CardExchangeMarket/profileStore";
 import styles from "./index.module.less";
 

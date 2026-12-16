@@ -1,4 +1,4 @@
-import catalog from "../constants/genshinCatalog.json";
+import catalog from "../constants/genshinCharacters.json";
 
 const rolesByName = new Map(
   catalog.filter(card => !card.id.startsWith("2")).map(card => [card.name, card] as const),

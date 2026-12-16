@@ -1,5 +1,7 @@
 import Taro from "@tarojs/taro";
-import type { CardCatalogItem } from "../pages/CardExchangeMarket/mockData";
+import type cardCatalog from "../constants/genshinTarot.json";
+
+type CardCatalogItem = (typeof cardCatalog)[number];
 
 const WIDTH = 360;
 const PIXEL_RATIO = 3;

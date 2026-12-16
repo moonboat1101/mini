@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import SlidingNavigation from "../../components/SlidingNavigation";
 import { usePageShare } from "../../hooks/usePageShare";
 import { wxCloud } from "../../services/cloud";
-import catalog from "../../constants/genshinCatalog.json";
+import catalog from "../../constants/genshinCharacters.json";
 import { getCharacterAvatar } from "../../utils/characterAvatars";
 import styles from "./index.module.less";
 

@@ -1,6 +1,6 @@
 import { View, Image } from "@tarojs/components";
 import { GachaType, GachaTypeKey } from "../../constants";
-import catalog from "../../../../constants/genshinCatalog.json";
+import catalog from "../../../../constants/genshinCharacters.json";
 
 import styles from "./index.module.less";
 
