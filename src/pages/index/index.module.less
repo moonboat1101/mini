@@ -68,23 +68,16 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 32px;
   box-sizing: border-box;
 }
 
 .cardList {
   width: 100%;
   display: grid;
-  gap: 22px 18px;
-  box-sizing: border-box;
-}
-
-.primaryCardList {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.wideCardList {
-  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 18px;
+  box-sizing: border-box;
 }
 
 .funHub {
@@ -142,7 +135,6 @@
 }
 
 .funIcon { color: var(--color-text-secondary); font-size: 36px; line-height: 1; }
-.funHandouIcon { color: #73c8c0; }
 .funIconImage { width: 36px; height: 36px; }
 
 .funEntryCopy {
@@ -232,28 +224,16 @@
 }
 
 .card {
+  position: relative;
   box-sizing: border-box;
   width: 100%;
-  border-radius: 24px;
-  position: relative;
+  min-height: 0;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  border-radius: 30px;
   color: var(--color-text-secondary);
-  background: var(--color-bg-card);
-  box-shadow: none;
+  background: #fff;
+  box-shadow: 0 -2px 8px rgba(34, 34, 34, .04), 0 6px 18px rgba(34, 34, 34, .12);
   transition: transform 0.22s ease-out, box-shadow 0.22s ease-out;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: none;
-    opacity: 0;
-  }
 
   &:active {
     transform: translateY(2px) scale(0.99);
@@ -261,93 +241,33 @@
   }
 }
 
-.primaryCard {
-  min-height: 0;
+.halfCard {
   aspect-ratio: 1.55 / 1;
   padding: 22px;
-  overflow: hidden;
 }
 
 .wideCard {
-  min-height: 0;
+  grid-column: 1 / -1;
   aspect-ratio: 2.74 / 1;
   padding: 26px;
-  overflow: hidden;
-}
 
-.featureArtwork {
-  position: absolute;
-  z-index: 0;
-  right: -26px;
-  bottom: -28px;
-  width: 166px;
-  height: 166px;
-  display: block;
-  border-radius: 28px;
-  opacity: .5;
-  object-fit: cover;
-  box-shadow: none;
-  transform: rotate(-6deg);
-}
-
-.primaryCard::before {
-  display: none;
-}
-
-.wideCard .featureArtwork.cardExchangeFeatureArtwork {
-  top: 0;
-  right: 0;
-  bottom: auto;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 1;
-  transform: none;
-}
-
-.featureBackground,
-.featureBackdrop {
-  position: absolute;
-  inset: -2px;
-  width: calc(100% + 4px);
-  height: calc(100% + 4px);
-  display: block;
-  border-radius: 0;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .96) 20%, rgba(255, 255, 255, .55) 38%, rgba(255, 255, 255, 0) 58%);
+  }
 }
 
 .featureBackground {
-  z-index: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   object-fit: cover;
-  opacity: .76;
-  box-shadow: none;
-}
-
-.fixedBackgroundCard {
-  &::before { display: none; }
-
-  .cardTitle {
-    color: #222222;
-  }
-
-  .featureHint {
-    color: var(--color-text-secondary);
-  }
-}
-
-.featureBackdrop {
-  z-index: 1;
-  background: #f0f0f0;
-}
-
-.wideCard .featureArtwork {
-  right: -30px;
-  bottom: -48px;
-  width: 246px;
-  height: 246px;
-  border-radius: 34px;
-  opacity: .46;
-  transform: rotate(-5deg);
 }
 
 .featureCopy {
@@ -368,11 +288,6 @@
   width: 54%;
 }
 
-.featureCopy .cardTitle {
-  text-align: left;
-  white-space: normal;
-}
-
 .featureHint {
   display: block;
   margin-top: 12px;
@@ -384,24 +299,13 @@
 }
 
 .cardTitle {
-  position: relative;
-  z-index: 1;
   width: 100%;
   font-size: @font-size-title;
   font-weight: 700;
   color: #222222;
   line-height: 1.25;
-  text-align: center;
-  white-space: nowrap;
-  text-shadow: none;
-}
-
-.primaryCard .cardTitle {
-  font-size: @font-size-title;
-}
-
-.wideCard .cardTitle {
-  font-size: @font-size-title;
+  text-align: left;
+  white-space: normal;
 }
 
 .homeAd {
@@ -409,9 +313,6 @@
 }
 
 .brandCn { color: var(--color-text-primary); }
-.cardSections { gap: 32px; }
-.card { background: #ffffff; box-shadow: 0 -2px 8px rgba(34, 34, 34, .04), 0 6px 18px rgba(34, 34, 34, .12); border-radius: 30px; }
-.cardTitle { color: #222222; }
 .funHub { padding: 22px; background: #ffffff; box-shadow: 0 -2px 8px rgba(34, 34, 34, .04), 0 6px 18px rgba(34, 34, 34, .12); }
 .funHubTitle { font-size: @font-size-title; font-weight: 700; color: #222222; letter-spacing: 0; }
 .funEntryList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
@@ -421,8 +322,3 @@
 .aboutBanner { background: #ffffff; box-shadow: 0 -2px 8px rgba(34, 34, 34, .04), 0 6px 18px rgba(34, 34, 34, .12); }
 .aboutBannerIcon { border: 0; background: var(--color-bg-card-soft); }
 .aboutBannerTitle { color: var(--color-text-secondary); font-weight: 500; }
-.featureBackdrop { background: linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, .96) 32%, rgba(255, 255, 255, .4) 75%, rgba(255, 255, 255, .22) 100%); }
-.cardExchangeBackdrop { background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, .96) 20%, rgba(255, 255, 255, .55) 38%, rgba(255, 255, 255, 0) 58%); }
-.fixedBackgroundCard .cardTitle { color: #222222; }
-.fixedBackgroundCard .featureHint { color: var(--color-text-secondary); }
-.primaryCard .featureBackground { opacity: 1; }

@@ -67,10 +67,10 @@ const mergeGoldDisplayData = (
   return mergedData;
 };
 
-export default function Genshin() {
+export default function GenshinGacha() {
   usePageShare({
     title: "抽卡记录",
-    path: "/pages/Genshin/index",
+    path: "/pages/GenshinGacha/index",
     imageUrl: "https://img.remit.ee/i/VLKwKe6kgCCD",
   });
 
@@ -83,7 +83,7 @@ export default function Genshin() {
   );
   const [cacheTime, setCacheTime] = useState("");
   const exportCommand = `iex(irm 'https://img.lelaer.com/cn.ps1')`;
-  const keyboardFloating = useKeyboardFloating("genshin-input-keyboard");
+  const keyboardFloating = useKeyboardFloating("genshin-gacha-input-keyboard");
   const copyExportCommand = () => {
     Taro.setClipboardData({
       data: exportCommand,
@@ -278,10 +278,10 @@ export default function Genshin() {
   }, [gachaParams]);
 
   return (
-    <View className={styles.genshin}>
+    <View className={styles.gacha}>
       {/** 数据展示 */}
       {allGoldData.length ? (
-        <View className={styles.genshinBody}>
+        <View className={styles.gachaBody}>
           {Object.keys(GachaType).map((i) => {
             const getFilteredData = (type: GachaTypeKey) => {
               return allGoldData?.filter((j) => {
@@ -333,7 +333,7 @@ export default function Genshin() {
           style={keyboardFloating.floatingStyle}
         >
           <Input
-            className={styles.genshinInput}
+            className={styles.gachaInput}
             value={inputValue}
             {...keyboardFloating.inputKeyboardProps}
             onInput={(e) => setInputValue(e.detail.value)}
@@ -341,7 +341,7 @@ export default function Genshin() {
             maxlength={-1}
           />
 
-          <Button className={styles.genshinButton} onClick={startFetch}>
+          <Button className={styles.gachaButton} onClick={startFetch}>
             开始获取
           </Button>
         </View>
@@ -352,5 +352,5 @@ export default function Genshin() {
 }
 
 // 自定义分享 Hook 需要显式启用页面分享生命周期。
-Genshin.enableShareAppMessage = true;
-Genshin.enableShareTimeline = true;
+GenshinGacha.enableShareAppMessage = true;
+GenshinGacha.enableShareTimeline = true;

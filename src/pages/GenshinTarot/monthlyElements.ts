@@ -1,5 +1,5 @@
 import monthlyElements from "../../constants/genshinTheaterElements.json";
-import { elements, type ElementId } from "./data";
+import { elements, type ElementId } from "./elements";
 
 // 按 YYYY-MM 维护幻想真境剧诗限定元素；未配置的月份默认全选。
 const schedule: Record<string, string[]> = monthlyElements;

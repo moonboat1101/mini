@@ -2,14 +2,14 @@ export default defineAppConfig({
   lazyCodeLoading: "requiredComponents",
   pages: [
     "pages/index/index",
-    "pages/Shizhi/index",
-    "pages/Cricket/index",
-    "pages/Genshin/index",
+    "pages/GenshinCollection/index",
+    "pages/GenshinPrediction/index",
+    "pages/GenshinGacha/index",
     "pages/HanDou/index",
     "pages/Sudoku/index",
     "pages/Pokemon/index",
     "pages/ScriptRecord/index",
-    "pages/CardExchangeMarket/index",
+    "pages/GenshinTarot/index",
     "pages/About/index",
   ],
   window: {

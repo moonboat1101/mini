@@ -1,7 +1,7 @@
 import Taro from "@tarojs/taro";
 import { wxCloud } from "./cloud";
-import type { CardExchangeProfile } from "../pages/CardExchangeMarket/profileStore";
-import { saveCardExchangeProfile } from "../pages/CardExchangeMarket/profileStore";
+import type { CardExchangeProfile } from "../pages/GenshinTarot/profileStore";
+import { saveCardExchangeProfile } from "../pages/GenshinTarot/profileStore";
 
 const LOCAL_PROFILE_KEY = "moonboat-card-exchange-profile-v3";
 const LOGIN_CACHE_KEY = "moonboat-card-exchange-authenticated-v1";

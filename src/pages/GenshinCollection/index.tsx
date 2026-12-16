@@ -34,8 +34,8 @@ function PreviewCardFace({ card, owned, className = "", onAnimationEnd }: { card
     <View className={styles.resultLabel}><Text className={styles.resultName}>{card.name}</Text></View>
   </View>;
 }
-export default function Shizhi() {
-  usePageShare({ title: "拾枝 · 集原神卡", path: "/pages/Shizhi/index", imageUrl: "https://img.remit.ee/i/DYXXbX99ju7W" });
+export default function GenshinCollection() {
+  usePageShare({ title: "拾枝 · 集原神卡", path: "/pages/GenshinCollection/index", imageUrl: "https://img.remit.ee/i/DYXXbX99ju7W" });
   const [tab, setTab] = useState("draw");
   const [isAdmin, setIsAdmin] = useState(false);
   const [state, setState] = useState<State | null>(null);
@@ -115,8 +115,8 @@ export default function Shizhi() {
     let active = true;
     const timer = setTimeout(() => {
       const query = Taro.createSelectorQuery();
-      query.selectAll(".shizhi-name-window").fields({ dataset: true, size: true });
-      query.selectAll(".shizhi-name-text").fields({ dataset: true, size: true });
+      query.selectAll(".collection-name-window").fields({ dataset: true, size: true });
+      query.selectAll(".collection-name-text").fields({ dataset: true, size: true });
       query.exec((results) => {
         const windows = results?.[0] || [];
         const texts = results?.[1] || [];
@@ -227,7 +227,7 @@ export default function Shizhi() {
       </View>
       {leaderLoading && !leaderboard ? <View className={styles.leaderMessage}>加载中…</View> : leaderboard?.leaders.length ? <View className={styles.leaderList}>{leaderboard.leaders.map(row => <View className={styles.leaderRow} key={row.rank}><View className={styles.leaderIdentity}><Text className={`${styles.rank} ${row.rank <= 3 ? styles[`top${row.rank}`] : ""}`}>{row.rank}</Text><Text className={styles.leaderName}>{row.name}</Text></View><View className={styles.leaderTag}><Text>{row.rainbow}</Text><Text>{row.gold}</Text><Text>{row.purple}</Text></View><Text className={styles.leaderPercent}>{row.percentage}%</Text></View>)}</View> : <View className={styles.leaderMessage}>暂无排行数据</View>}
       {editingName && <View className={`${styles.previewMask} ${styles.nameMask}`} onClick={() => !savingName && setEditingName(false)}><View className={styles.nameDialog} onClick={event => event.stopPropagation()}><Input className={styles.nameInput} focus value={nameDraft} maxlength={10} placeholder="留空使用默认名字" onInput={event => setNameDraft(event.detail.value)} /><Button className={styles.nameSave} onClick={() => void saveName()} disabled={savingName}>保存</Button></View></View>}
-    </View> : <View className={styles.collection}><View className={styles.groups}>{rarityGroups.map(group => <View key={group.key} className={styles.grid}>{group.key === "rainbow" && <View className={`${styles.card} ${styles.wildcardTile} ${styles.rainbow} ${!displayedWildcards ? styles.unowned : ""}`} onClick={() => setPreviewWildcard(true)}>{displayedWildcards > 1 && <Text className={styles.cardCount}>{displayedWildcards - 1}</Text>}<Image className={styles.wildcardTileArtwork} src="https://img.remit.ee/i/td1og5N6V6CU" mode="aspectFill" /><View className={styles.cardLabel}><Text className={styles.cardName}>万能卡</Text></View></View>}{group.cards.map(card => { const copies = copiesById.get(card.id) ?? 0; const owned = copies > 0; const avatar = getCardImage(card); return <View key={card.id} className={`${styles.card} ${styles[card.rarity]} ${!owned ? styles.unowned : ""}`} onClick={() => { setExchangeAnimationId(null); setPreviewCard(card); }}>{copies > 1 && <Text className={styles.cardCount}>{copies - 1}</Text>}{avatar ? <Image className={`${styles.avatar} ${hasCardArtwork(card) ? styles.artwork : ""} ${hasPaddedArtwork(card) ? styles.paddedArtwork : ""}`} src={avatar} mode="aspectFit" lazyLoad /> : <View className={styles.avatarFallback}>{card.name.slice(0, 1)}</View>}<View className={`${styles.cardLabel} ${styles.nameWindow} ${nameOffsets[card.id] ? styles.nameWindowScrolling : ""} shizhi-name-window`} data-id={card.id}><View className={`${styles.cardName} shizhi-name-text ${nameOffsets[card.id] ? styles.nameScrolling : ""}`} data-id={card.id} style={nameOffsets[card.id] ? { "--name-offset": `-${nameOffsets[card.id]}px` } as React.CSSProperties : undefined}>{card.name}</View></View></View>; })}</View>)}</View></View>}
+    </View> : <View className={styles.collection}><View className={styles.groups}>{rarityGroups.map(group => <View key={group.key} className={styles.grid}>{group.key === "rainbow" && <View className={`${styles.card} ${styles.wildcardTile} ${styles.rainbow} ${!displayedWildcards ? styles.unowned : ""}`} onClick={() => setPreviewWildcard(true)}>{displayedWildcards > 1 && <Text className={styles.cardCount}>{displayedWildcards - 1}</Text>}<Image className={styles.wildcardTileArtwork} src="https://img.remit.ee/i/td1og5N6V6CU" mode="aspectFill" /><View className={styles.cardLabel}><Text className={styles.cardName}>万能卡</Text></View></View>}{group.cards.map(card => { const copies = copiesById.get(card.id) ?? 0; const owned = copies > 0; const avatar = getCardImage(card); return <View key={card.id} className={`${styles.card} ${styles[card.rarity]} ${!owned ? styles.unowned : ""}`} onClick={() => { setExchangeAnimationId(null); setPreviewCard(card); }}>{copies > 1 && <Text className={styles.cardCount}>{copies - 1}</Text>}{avatar ? <Image className={`${styles.avatar} ${hasCardArtwork(card) ? styles.artwork : ""} ${hasPaddedArtwork(card) ? styles.paddedArtwork : ""}`} src={avatar} mode="aspectFit" lazyLoad /> : <View className={styles.avatarFallback}>{card.name.slice(0, 1)}</View>}<View className={`${styles.cardLabel} ${styles.nameWindow} ${nameOffsets[card.id] ? styles.nameWindowScrolling : ""} collection-name-window`} data-id={card.id}><View className={`${styles.cardName} collection-name-text ${nameOffsets[card.id] ? styles.nameScrolling : ""}`} data-id={card.id} style={nameOffsets[card.id] ? { "--name-offset": `-${nameOffsets[card.id]}px` } as React.CSSProperties : undefined}>{card.name}</View></View></View>; })}</View>)}</View></View>}
     {previewWildcard && <View className={styles.previewMask} catchMove onTouchMove={(event) => { event.stopPropagation(); event.preventDefault(); }} onClick={() => setPreviewWildcard(false)}><View className={styles.previewContent} onClick={(event) => event.stopPropagation()}><View className={`${styles.drawCard} ${styles.previewCard} ${styles.wildcardCard} ${!displayedWildcards ? styles.previewWildcardUnowned : ""}`}><Image className={styles.wildcardArtwork} src="https://img.remit.ee/i/td1og5N6V6CU" mode="aspectFill" /><View className={styles.resultLabel}><Text className={styles.resultName}>万能卡</Text></View><Text className={styles.hint}>可兑换未满额的卡牌</Text></View></View></View>}
     {previewCard && <View className={styles.previewMask} catchMove onTouchMove={(event) => { event.stopPropagation(); event.preventDefault(); }} onClick={() => { setPreviewCard(null); setExchangeAnimationId(null); }}>
       <View className={styles.previewContent} onClick={(event) => event.stopPropagation()}>
@@ -255,5 +255,5 @@ export default function Shizhi() {
 }
 
 // 分享回调通过自定义 Hook 注册，需要显式启用对应页面生命周期。
-Shizhi.enableShareAppMessage = true;
-Shizhi.enableShareTimeline = true;
+GenshinCollection.enableShareAppMessage = true;
+GenshinCollection.enableShareTimeline = true;

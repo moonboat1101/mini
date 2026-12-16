@@ -10,7 +10,7 @@ import { calendarDays, MineHistory } from "./DailyStatus";
 import s from "./index.module.less";
 import layout from "./layout.module.less";
 
-export default function Cricket() {
+export default function GenshinPrediction() {
   const route = useRouter();
   const [tab, setTab] = useState(route.params.tab === "mine" ? "mine" : "round");
   const [home, setHome] = useState<Home>();

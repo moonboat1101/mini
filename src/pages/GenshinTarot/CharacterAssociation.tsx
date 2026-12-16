@@ -3,10 +3,10 @@ import { useState } from "react";
 import catalog from "../../constants/genshinCharacters.json";
 import { getCharacterAvatar } from "../../utils/characterAvatars";
 import cardCatalog from "../../constants/genshinTarot.json";
-import { type ElementId, elements } from "./data";
+import { type ElementId, elements } from "./elements";
 import { getDefaultMonthlyElements } from "./monthlyElements";
-import marketStyles from "../CardExchangeMarket/index.module.less";
-import styles from "./index.module.less";
+import marketStyles from "./index.module.less";
+import styles from "./CharacterAssociation.module.less";
 
 // 用于查找头像和排序，页面仍显示 Sheet1 中的原始角色名。
 const avatarNames: Record<string, string> = { "干织": "千织", "少女": "哥伦比娅", "枫原万叶": "万叶" };
@@ -41,7 +41,7 @@ function CharacterAvatar({ name }: { name: string }) {
   </View>;
 }
 
-export default function CardCharacterAssociation() {
+export default function CharacterAssociation() {
   const [adFailed, setAdFailed] = useState(false);
   const [selected, setSelected] = useState<ElementId[]>(() => getDefaultMonthlyElements());
   const visibleElements = elements.filter((element) => selected.includes(element.id));

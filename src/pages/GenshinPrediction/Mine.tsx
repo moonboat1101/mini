@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import coinIcon from "../../assets/icons/coin.svg";
 import { message, Profile, Rank, signed } from "./api";
 import { Ranking, stamp } from "./ranking";
-import tag from "../CardExchangeMarket/components/MembershipTag/index.module.less";
+import tag from "../GenshinTarot/components/MembershipTag/index.module.less";
 import s from "./index.module.less";
 
 type Paging = { disabled: boolean; more: () => void };

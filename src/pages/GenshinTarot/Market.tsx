@@ -1,10 +1,7 @@
 import { AdCustom, Button, Picker, Text, View } from "@tarojs/components";
-import Taro, { usePullDownRefresh, useReachBottom } from "@tarojs/taro";
+import Taro, { useReachBottom } from "@tarojs/taro";
 import { Fragment, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { usePageShare } from "../../hooks/usePageShare";
-import CardExchangeMine from "../CardExchangeMine";
-import CardCharacterAssociation from "../CardCharacterAssociation";
-import CardRarityRanking from "../CardRarityRanking";
 import CardTile from "./components/CardTile";
 import MembershipTag from "./components/MembershipTag";
 import cardCatalog from "../../constants/genshinTarot.json";
@@ -17,13 +14,11 @@ import {
   hideCardExchangeProfile,
 } from "../../services/cardExchangeCloud";
 import styles from "./index.module.less";
-import SlidingNavigation from "../../components/SlidingNavigation";
 
 type FilterTarget = "owned" | "wanted" | null;
-type MarketTab = "market" | "ranking" | "mine" | "association";
 type ServerType = "official" | "bilibili" | "overseas";
 type ServerFilter = CardExchangeServerFilter;
-type RefreshMarket = () => Promise<void>;
+export type RefreshMarket = () => Promise<void>;
 // 云函数每页最多返回 20 条展示数据；比原先 10 条少一半翻页与云函数调用。
 const PAGE_SIZE = 20;
 const getCardById = (id: string) => cardCatalog.find(card => card.id === id) ?? cardCatalog[0];
@@ -71,55 +66,7 @@ const MARKET_NOTICES = [
   },
 ] as const;
 
-export default function CardExchangeMarket() {
-  const [activeTab, setActiveTab] = useState<MarketTab>("market");
-  const refreshMarket = useRef<RefreshMarket>(null);
-  const refreshing = useRef(false);
-  usePullDownRefresh(async () => {
-    if (refreshing.current) return;
-    refreshing.current = true;
-    try {
-      if (activeTab === "market") await refreshMarket.current?.();
-    } finally {
-      refreshing.current = false;
-      Taro.stopPullDownRefresh();
-    }
-  });
-  const switchTab = (tab: MarketTab) => {
-    if (tab === activeTab) return;
-
-    // 各个面板共用页面滚动容器，切换前归位以免沿用市场列表的触底位置。
-    Taro.pageScrollTo({
-      scrollTop: 0,
-      duration: 0,
-    });
-    setActiveTab(tab);
-  };
-
-  return (
-    <View className={styles.exchangeHub}>
-      <View className={styles.panelStage} key={activeTab}>
-        {activeTab === "market" ? <MarketPanel refreshRef={refreshMarket} /> : null}
-        {activeTab === "ranking" ? <CardRarityRanking /> : null}
-        {activeTab === "mine" ? <CardExchangeMine /> : null}
-        {activeTab === "association" ? <CardCharacterAssociation /> : null}
-      </View>
-      <SlidingNavigation
-        className={styles.marketActions}
-        value={activeTab}
-        items={[
-          { value: "market", label: "交换市场" },
-          { value: "mine", label: "我的圣牌" },
-          { value: "ranking", label: "稀有排行" },
-          { value: "association", label: "角色关联" },
-        ]}
-        onChange={(value) => switchTab(value as MarketTab)}
-      />
-    </View>
-  );
-}
-
-function MarketPanel({ refreshRef }: { refreshRef: Ref<RefreshMarket> }) {
+export default function Market({ refreshRef }: { refreshRef: Ref<RefreshMarket> }) {
   const [adFailed, setAdFailed] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
@@ -243,7 +190,7 @@ function MarketPanel({ refreshRef }: { refreshRef: Ref<RefreshMarket> }) {
     if (!loading && !loadingMore && hasMore) loadPage(nextPage);
   });
 
-  usePageShare({ title: "圣牌市场", path: "/pages/CardExchangeMarket/index", imageUrl: "https://img.remit.ee/i/Nwt54gYGpSao" });
+  usePageShare({ title: "圣牌市场", path: "/pages/GenshinTarot/index", imageUrl: "https://img.remit.ee/i/Nwt54gYGpSao" });
 
   return (
     <View className={styles.marketRoot}>
@@ -323,7 +270,3 @@ function MarketPanel({ refreshRef }: { refreshRef: Ref<RefreshMarket> }) {
     </View>
   );
 }
-
-// 自定义分享 Hook 需要显式启用页面分享生命周期。
-CardExchangeMarket.enableShareAppMessage = true;
-CardExchangeMarket.enableShareTimeline = true;

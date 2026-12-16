@@ -2,12 +2,12 @@ import { AdCustom, Image, Text, View } from "@tarojs/components";
 import { useEffect, useState } from "react";
 import { getCardRarityRanking } from "../../services/cardExchangeCloud";
 import cardCatalog from "../../constants/genshinTarot.json";
-import { getCardExchangeProfile } from "../CardExchangeMarket/profileStore";
-import styles from "./index.module.less";
+import { getCardExchangeProfile } from "./profileStore";
+import styles from "./RarityRanking.module.less";
 
 type RankedCard = (typeof cardCatalog)[number] & { score: number };
 
-export default function CardRarityRanking() {
+export default function RarityRanking() {
   const [cards, setCards] = useState<RankedCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [adFailed, setAdFailed] = useState(false);

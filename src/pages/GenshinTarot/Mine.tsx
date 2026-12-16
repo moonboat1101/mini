@@ -2,9 +2,9 @@ import { AdCustom, Button, Canvas, Input, Switch, Text, View } from "@tarojs/com
 import Taro from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
 import cardCatalog from "../../constants/genshinTarot.json";
-import CardTile from "../CardExchangeMarket/components/CardTile";
-import MembershipTag from "../CardExchangeMarket/components/MembershipTag";
-import { getCardExchangeProfile, saveCardExchangeProfile } from "../CardExchangeMarket/profileStore";
+import CardTile from "./components/CardTile";
+import MembershipTag from "./components/MembershipTag";
+import { getCardExchangeProfile, saveCardExchangeProfile } from "./profileStore";
 import {
   type CloudCardExchangeProfile,
   cacheCardExchangeLogin,
@@ -15,13 +15,13 @@ import {
   saveMyCardExchangeProfile,
 } from "../../services/cardExchangeCloud";
 import { drawCardExchangePoster } from "../../utils/drawCardExchangePoster";
-import styles from "./index.module.less";
+import styles from "./Mine.module.less";
 
 type PickerTarget = "owned" | "wanted" | null;
 const POSTER_CANVAS_ID = "moonboat-card-exchange-poster";
 const MEMBERSHIP_AD_UNIT_ID = "adunit-989a980427c13fce";
 
-export default function CardExchangeMine() {
+export default function Mine() {
   const [savedProfile] = useState(getCardExchangeProfile);
   const [cloudProfile, setCloudProfile] = useState<CloudCardExchangeProfile | null>(getCachedCardExchangeProfile);
   const [uid, setUid] = useState(savedProfile.uid);
