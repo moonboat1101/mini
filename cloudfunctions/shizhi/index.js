@@ -4,6 +4,7 @@ const getUser = require('./getUser');
 const claim = require('./claim');
 const draw = require('./draw');
 const exchange = require('./exchange');
+const { getLeaderboard, saveName } = require('./leaderboard');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();
@@ -19,6 +20,8 @@ exports.main = async event => {
     case 'claim': return claim(user, event.source);
     case 'draw': return draw(user);
     case 'exchange': return exchange(user, event.cardId);
+    case 'getLeaderboard': return getLeaderboard(user);
+    case 'saveName': return saveName(user, event.name);
     default: throw new Error('操作无效');
   }
 };

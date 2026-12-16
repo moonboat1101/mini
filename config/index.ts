@@ -2,6 +2,7 @@ import { defineConfig, type UserConfigExport } from "@tarojs/cli";
 
 import devConfig from "./dev";
 import prodConfig from "./prod";
+import { syncCatalog } from "./syncCatalog";
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<"vite">(async (merge) => {
@@ -33,7 +34,10 @@ export default defineConfig<"vite">(async (merge) => {
       options: {},
     },
     framework: "react",
-    compiler: "vite",
+    compiler: {
+      type: "vite",
+      vitePlugins: process.env.TARO_ENV === "weapp" ? [syncCatalog()] : [],
+    },
     mini: {
       postcss: {
         pxtransform: {

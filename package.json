@@ -10,7 +10,6 @@
     "framework": "React"
   },
   "scripts": {
-    "prebuild:weapp": "node scripts/sync-cricket.cjs",
     "build:weapp": "taro build --type weapp",
     "dev": "npm run build:weapp -- --watch",
     "dev:weapp": "npm run build:weapp -- --watch",

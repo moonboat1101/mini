@@ -483,6 +483,27 @@
     "avatarKey": "沃雅妮莎"
   },
   {
+    "id": "character:0070",
+    "type": "character",
+    "sourceId": "0070",
+    "name": "米提亚",
+    "avatarKey": "米提亚"
+  },
+  {
+    "id": "character:0071",
+    "type": "character",
+    "sourceId": "0071",
+    "name": "安娜丝塔夏",
+    "avatarKey": "安娜丝塔夏"
+  },
+  {
+    "id": "character:0072",
+    "type": "character",
+    "sourceId": "0072",
+    "name": "达妮卡",
+    "avatarKey": "达妮卡"
+  },
+  {
     "id": "character:1001",
     "type": "character",
     "sourceId": "1001",
@@ -840,13 +861,6 @@
     "avatarKey": "阿罗夏"
   },
   {
-    "id": "character:0070",
-    "type": "character",
-    "sourceId": "0070",
-    "name": "米提亚",
-    "avatarKey": "米提亚"
-  },
-  {
     "id": "character:1052",
     "type": "character",
     "sourceId": "1052",
@@ -943,5 +957,12 @@
     "sourceId": "2013",
     "name": "多托雷",
     "avatarKey": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/05/15/1128ce5dd822b36609883ebb9ade504c_4571699314011214332.png?x-oss-process=image%2Fformat%2Cwebp"
+  },
+  {
+    "id": "monster:2014",
+    "type": "monster",
+    "sourceId": "2014",
+    "name": "天理",
+    "avatarKey": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2026/12/14/e2385419f8219a0575352ad27f6958a0_4586031619013773510.png?x-oss-process=image%2Fformat%2Cwebp"
   }
 ]

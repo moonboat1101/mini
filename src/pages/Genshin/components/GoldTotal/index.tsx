@@ -1,7 +1,14 @@
 import { View, Image } from "@tarojs/components";
-import { GachaType, GachaTypeKey, roleList, fourStarRoleList } from "../../constants";
+import { GachaType, GachaTypeKey } from "../../constants";
+import catalog from "../../../../constants/genshinCatalog.json";
 
 import styles from "./index.module.less";
+
+// 旅行者和怪物不参与角色祈愿。
+const rolesByName = new Map(
+  catalog.filter(card => card.id !== "0001" && !card.id.startsWith("2"))
+    .map(card => [card.name, card] as const),
+);
 
 interface GoldTotalProps {
   type: GachaTypeKey;
@@ -16,7 +23,7 @@ const GoldTotal = (props: GoldTotalProps) => {
   const limitCount = data?.reduce((pre, cur) => {
     const isNormal =
       cur.name === "已垫" ||
-      roleList.find((i) => cur.name === i.name)?.isNormal;
+      rolesByName.get(cur.name)?.isNormal;
     return isNormal ? pre : pre + 1;
   }, 0);
   const goldPull = data?.reduce(
@@ -67,11 +74,10 @@ const GoldTotal = (props: GoldTotalProps) => {
 
       <View className={styles.listContainer}>
         {data.map((item, index) => {
-          const role = roleList.find((r) => r.name === item.name)
-            || fourStarRoleList.find((r) => r.name === item.name);
+          const role = rolesByName.get(item.name);
           return (
             <View key={index} className={styles.listItem}>
-              {role && !role?.englishName?.includes("NO-PIC-") ? (
+              {role?.englishName ? (
                 <Image
                   className={styles.roleImage}
                   src={

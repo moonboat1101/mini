@@ -1,7 +1,7 @@
 import { Button, Image, Input, ScrollView, Text, View } from "@tarojs/components";
 import { useEffect, useState } from "react";
 import coinIcon from "../../assets/icons/coin.svg";
-import { getCharacterArtwork, getCharacterAvatar } from "../CardCharacterAssociation/avatars";
+import { getCharacterArtwork, getCharacterAvatar } from "../../utils/characterAvatars";
 import { Arena, Fighter, Home, signed } from "./api";
 import s from "./index.module.less";
 

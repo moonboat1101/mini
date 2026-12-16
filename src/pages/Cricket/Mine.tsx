@@ -1,19 +1,22 @@
+import { DailyStatus, MineHistory } from "./DailyStatus";
 import { Button, Image, Input, Text, View } from "@tarojs/components";
 import { useRef, useState } from "react";
 import coinIcon from "../../assets/icons/coin.svg";
-import { History, message, Page, Profile, Rank, signed } from "./api";
+import { message, Profile, Rank, signed } from "./api";
 import { Ranking, stamp } from "./ranking";
 import tag from "../CardExchangeMarket/components/MembershipTag/index.module.less";
 import s from "./index.module.less";
 
 type Paging = { disabled: boolean; more: () => void };
-type MineProps = Paging & { profile: Profile; history: Page<History>; rename: (name: string) => Promise<void> };
+type MineProps = Paging & { profile: Profile; history: MineHistory; rename: (name: string) => Promise<void> };
 
 function TitleTag({ title }: { title: string }) {
   return <View className={`${tag.tag} ${tag.starTag}`}><Text className={tag.label}>{title}</Text></View>;
 }
 
 export function Mine({ profile, history, rename, disabled, more }: MineProps) {
+  const [shown, setShown] = useState(20);
+  const waiting = history.next && history.next > history.days[0] && !history.incomplete;
   const [draft, edit] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -60,14 +63,22 @@ export function Mine({ profile, history, rename, disabled, more }: MineProps) {
       </View>
     </View>
     <View className={s.card}>
+      <DailyStatus history={history} />
+    </View>
+    <View className={s.card}>
       <View className={s.title}>竞猜记录</View>
       {!history.rows.length && <View className={s.hint}>还没有竞猜记录</View>}
-      {history.rows.map(r => <View key={r.day} className={s.row}>
+      {history.rows.slice(0, shown).map(r => <View key={r.day} className={s.row}>
         <Text className={s.strongNumber}>{r.day.slice(5)}</Text>
         {r.delta === null ? <Text className={s.hint}>-</Text>
           : <Text className={`${s.strongNumber} ${r.delta > 0 ? s.profit : r.delta < 0 ? s.loss : ""}`}>{signed(r.delta)}</Text>}
       </View>)}
-      {history.next && <Button className={s.small} disabled={disabled} onClick={more}>加载更多</Button>}
+      {(history.next || history.rows.length > shown) && <Button className={s.small}
+        disabled={disabled || (!!waiting && shown >= history.rows.length)}
+        onClick={() => {
+          if (shown >= history.rows.length) more();
+          setShown(shown + 20);
+        }}>加载更多</Button>}
     </View>
     {draft !== null && <View className={s.mask}><View className={s.dialog}>
       <Input className={s.input} value={draft} disabled={saving} onInput={e => edit(e.detail.value)} placeholder="1 至 10 个字符" />

@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import SlidingNavigation from "../../components/SlidingNavigation";
 import { usePageShare } from "../../hooks/usePageShare";
 import { wxCloud } from "../../services/cloud";
-import { getCharacterArtwork, getCharacterCardImage } from "../CardCharacterAssociation/avatars";
-import catalog from "./catalog.json";
+import catalog from "../../constants/genshinCatalog.json";
+import { getCharacterAvatar } from "../../utils/characterAvatars";
 import styles from "./index.module.less";
 
 type State = { _openid: string; chances: number; lastDaily: string; lastAd: string; lastShare: string; ownedIds: string[]; wildcards: number; drawCount: number };
@@ -21,8 +21,8 @@ const rarityGroups = [
   ...["gold", "purple"].map((rarity) => ({ key: rarity, rarity, cards: catalog.filter((card) => card.rarity === rarity) })),
 ];
 
-const getCardImage = (card: Card) => ("artwork" in card && typeof card.artwork === "string" ? card.artwork : getCharacterCardImage(card.name));
-const hasCardArtwork = (card: Card) => ("artwork" in card && Boolean(card.artwork)) || Boolean(getCharacterArtwork(card.name));
+const getCardImage = (card: Card) => card.artwork || getCharacterAvatar(card.name);
+const hasCardArtwork = (card: Card) => Boolean(card.artwork);
 const cardLimit = (card: Card) => card.id.startsWith("2") ? 1 : 7;
 const hasPaddedArtwork = (card: Card) => card.name === "雷电将军" || (!card.id.startsWith("2") && getCardImage(card).startsWith("https://patchwiki.biligame.com/images/ys/"));
 
@@ -79,7 +79,7 @@ export default function Shizhi() {
     setLeaderLoading(true);
     try {
       if (!wxCloud) throw new Error("云服务不可用");
-      const response = await wxCloud.callFunction({ name: "shizhiLeaderboard", data: { action: "get" } });
+      const response = await wxCloud.callFunction({ name: "shizhi", data: { action: "getLeaderboard" } });
       if (!Array.isArray(response.result?.leaders)) throw new Error("排行榜返回异常");
       storeLeaderboard({ scope, timestamp: Date.now(), data: response.result });
     } catch (e) {
@@ -96,7 +96,7 @@ export default function Shizhi() {
     let saveError = "";
     try {
       if (!wxCloud) throw new Error("云服务不可用");
-      const { result } = await wxCloud.callFunction({ name: "shizhiLeaderboard", data: { action: "saveName", name } });
+      const { result } = await wxCloud.callFunction({ name: "shizhi", data: { action: "saveName", name } });
       setEditingName(false);
       if (typeof result?.rowName === "string" && leaderboard.leaders.every(row => typeof row.isSelf === "boolean")) {
         const leaders = leaderboard.leaders.map(row => row.isSelf ? { ...row, name: result.rowName } : row);

@@ -1,11 +1,33 @@
 import { AdCustom, Button, Image, Text, View } from "@tarojs/components";
 import { useState } from "react";
-import { getCharacterAvatar, sortCharactersByRarityAndRecency } from "./avatars";
+import catalog from "../../constants/genshinCatalog.json";
+import { getCharacterAvatar } from "../../utils/characterAvatars";
 import { cardCatalog } from "../CardExchangeMarket/mockData";
 import { cardCharacterAssociations, ElementId, elements } from "./data";
 import { getDefaultMonthlyElements } from "./monthlyElements";
 import marketStyles from "../CardExchangeMarket/index.module.less";
 import styles from "./index.module.less";
+
+// 用于查找头像和排序，页面仍显示 Sheet1 中的原始角色名。
+const avatarNames: Record<string, string> = { "干织": "千织", "少女": "哥伦比娅", "枫原万叶": "万叶" };
+
+// 复用角色表的星级与登场顺序，仅排序副本，保留关联表中的原始名称和全部条目。
+const characterOrder = new Map<string, { rarity: number; order: number }>();
+catalog.forEach((role, order) => {
+  if (role.id.startsWith("2")) return;
+  characterOrder.set(role.name, { rarity: role.rarity === "purple" ? 4 : 5, order });
+});
+
+function sortCharactersByRarityAndRecency(names: string[]): string[] {
+  return [...names].sort((left, right) => {
+    if (left === "空/荧" || right === "空/荧") return left === right ? 0 : left === "空/荧" ? -1 : 1;
+    const a = characterOrder.get(avatarNames[left] || left);
+    const b = characterOrder.get(avatarNames[right] || right);
+    // 未收录角色仍保留，稳定地排在已知角色之后。
+    if (!a || !b) return a ? -1 : b ? 1 : 0;
+    return b.rarity - a.rarity || b.order - a.order;
+  });
+}
 
 function ElementIcon({ element }: { element: typeof elements[number] }) {
   return <Text className={`iconfont ${styles.elementIcon}`} style={{ color: element.color }}>{element.icon}</Text>;
@@ -13,7 +35,7 @@ function ElementIcon({ element }: { element: typeof elements[number] }) {
 
 function CharacterAvatar({ name }: { name: string }) {
   const [failed, setFailed] = useState(false);
-  const image = getCharacterAvatar(name);
+  const image = getCharacterAvatar(avatarNames[name] || name);
   return <View className={styles.character} aria-label={name}>
     {image && !failed ? <Image className={styles.avatar} src={image} mode="aspectFit" onError={() => setFailed(true)} /> : <View className={styles.avatarFallback}>{name.slice(0, 1)}</View>}
   </View>;

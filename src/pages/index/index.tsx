@@ -173,6 +173,12 @@ export default function Index() {
           {renderCard(cards[2], "wide")}
         </View>
 
+        {process.env.TARO_ENV === "weapp" && !adFailed ? (
+          <View className={styles.homeAd}>
+            <AdCustom unitId="adunit-c1afd7f08e220e8c" onError={() => setAdFailed(true)} />
+          </View>
+        ) : null}
+
         <View className={styles.funHub}>
           <Text className={styles.funHubTitle}>轻松一刻</Text>
           <View className={styles.funEntryList}>
@@ -181,11 +187,6 @@ export default function Index() {
         </View>
 
         {renderAboutCard(aboutCard)}
-        {process.env.TARO_ENV === "weapp" && !adFailed ? (
-          <View className={styles.bottomAd}>
-            <AdCustom unitId="adunit-c1afd7f08e220e8c" onError={() => setAdFailed(true)} />
-          </View>
-        ) : null}
       </View>
     </>
   );

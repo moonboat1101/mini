@@ -172,6 +172,7 @@ function MarketPanel({ refreshRef }: { refreshRef: Ref<RefreshMarket> }) {
       setPosts((current) => replace ? result.profiles : [...current, ...result.profiles]);
       setNextPage(page + 1);
       setHasMore(result.hasMore);
+      if (pullDown) Taro.showToast({ title: "市场已刷新", icon: "success", duration: 1200 });
     } catch {
       if (version !== loadVersion.current) return;
       Taro.showToast({ title: "市场数据加载失败", icon: "none" });

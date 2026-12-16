@@ -2,10 +2,11 @@ import { Button, View } from "@tarojs/components";
 import Taro, { useDidHide, useDidShow, usePullDownRefresh, useRouter } from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
 import SlidingNavigation from "../../components/SlidingNavigation";
-import { AccountState, call, History, Home, message, Page, Profile, signed, toast, watchVideo } from "./api";
+import { AccountState, call, Home, message, Profile, signed, toast, watchVideo } from "./api";
 import { cachedRanking, clearRanking, Ranking, saveRanking } from "./ranking";
 import Round from "./Round";
 import { Mine, Leaders } from "./Mine";
+import { calendarDays, MineHistory } from "./DailyStatus";
 import s from "./index.module.less";
 import layout from "./layout.module.less";
 
@@ -14,7 +15,7 @@ export default function Cricket() {
   const [tab, setTab] = useState(route.params.tab === "mine" ? "mine" : "round");
   const [home, setHome] = useState<Home>();
   const [profile, setProfile] = useState<Profile>();
-  const [history, setHistory] = useState<Page<History>>();
+  const [history, setHistory] = useState<MineHistory>();
   const [isAdmin, setIsAdmin] = useState(false);
   const [ranking, setRanking] = useState<Ranking>();
   const [deadline, setDeadline] = useState(0);
@@ -74,6 +75,20 @@ export default function Cricket() {
     }
   }
 
+  async function fillCalendar(id: number, account: string, initial: MineHistory) {
+    let page = initial;
+    try {
+      while (page.next && page.next > page.days[0]) {
+        const { data } = await call("listHistory", { beforeDay: page.next, scope: account });
+        if (seq.current !== id) return;
+        page = { ...page, rows: [...page.rows, ...data.rows], next: data.next };
+        setHistory(page);
+      }
+    } catch {
+      if (seq.current === id) setHistory({ ...page, incomplete: true });
+    }
+  }
+
   async function load(current = tab, more = false): Promise<Home | undefined> {
     if (!visible.current) return;
     stop(current === "round" && lock.current);
@@ -98,13 +113,19 @@ export default function Cricket() {
       if (current === "mine") {
         if (more && profile && history?.next) {
           const { data } = await call("listHistory", { beforeDay: history.next, scope: profile.scope });
-          if (id === seq.current) setHistory({ rows: [...history.rows, ...data.rows], next: data.next });
+          if (id === seq.current) {
+            const page = { ...history, rows: [...history.rows, ...data.rows], next: data.next, incomplete: false };
+            setHistory(page);
+            void fillCalendar(id, profile.scope, page);
+          }
         } else {
           const { data, now: time } = await call("getMine");
           if (id !== seq.current) return;
           acceptAccount(data.profile.scope, data.profile.isAdmin, time);
           setProfile(data.profile);
-          setHistory(data.history);
+          const page = { ...data.history, days: calendarDays(time) };
+          setHistory(page);
+          void fillCalendar(id, data.profile.scope, page);
         }
         return;
       }
