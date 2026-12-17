@@ -1,4 +1,4 @@
-const { findUser } = require("./utils");
+const { findUser } = require("../shared/utils");
 
 module.exports = async function getUser(user, legacyId) {
   return {

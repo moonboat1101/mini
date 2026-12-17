@@ -1,11 +1,11 @@
 const crypto = require('crypto');
-const { cardLimit, updateUser } = require('./utils');
+const { cardLimit, updateUser } = require('../shared/utils');
 
 const pick = items => items[crypto.randomInt(items.length)];
 const chance = (numerator, denominator) => crypto.randomInt(denominator) < numerator;
 
 module.exports = function draw(user) {
-  const catalog = require('./catalog.json');
+  const catalog = require('../catalog.json');
   return updateUser(user, state => {
     if (state.chances < 1) throw new Error('抽卡次数不足');
     const count = state.drawCount || 0;

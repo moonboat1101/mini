@@ -1,5 +1,5 @@
 import Taro from "@tarojs/taro";
-import { wxCloud } from "../../services/cloud";
+import { cloudFunctions, wxCloud } from "../../services/cloud";
 
 export type Tier = { level: number; title: string; threshold: number; daily: number; ad: number; rate: number };
 export type Growth = {
@@ -16,7 +16,7 @@ export type History = { day: string; stake: number; delta: number | null };
 type PickRecord = Omit<History, "day"> & { choiceId: string };
 export type Home = {
   day: string; midnight: number; cutoff: number; isAdmin: boolean; scope: string; growth: Growth;
-  tiers: Tier[]; ticket: string | null; match: Arena | null; today: PickRecord | null;
+  tiers: Tier[]; match: Arena | null; today: PickRecord | null;
   report: (PickRecord & { day: string; match: Arena }) | null;
 };
 export type Rank = { rank: number; title: string; name: string; balance: number };
@@ -33,7 +33,7 @@ type Responses = {
 };
 export async function call<K extends keyof Responses>(action: K, params: object = {}): Promise<{ data: Responses[K]; now: number }> {
   if (!wxCloud) throw new Error("请在微信小程序中打开");
-  const request = wxCloud.callFunction({ name: "cricket", data: { action, params } });
+  const request = wxCloud.callFunction({ name: cloudFunctions.prediction, data: { action, params } });
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const timeout = new Promise<never>((_, reject) => {

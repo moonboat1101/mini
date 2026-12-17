@@ -1,4 +1,4 @@
-const { collection, initialState, response } = require('./utils');
+const { collection, initialState, response } = require('../shared/utils');
 
 module.exports = async function getUser({ db, id, openid }) {
   const users = db.collection(collection);

@@ -1,5 +1,5 @@
-const { collection } = require('./utils');
-const catalog = require('./catalog.json');
+const { collection } = require('../shared/utils');
+const catalog = require('../catalog.json');
 const cards = new Map(catalog.map(card => [card.id, card.rarity]));
 
 const defaultName = openid => `微信用户 ${String(openid || '').slice(-6)}`;

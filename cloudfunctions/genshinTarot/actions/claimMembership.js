@@ -1,21 +1,16 @@
-const cloud = require("wx-server-sdk");
+const { findUser } = require("../shared/utils");
 
-cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
-const db = cloud.database();
-const users = db.collection("users");
 const MEMBERSHIP_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 
-// 客户端仅在微信激励视频 isEnded 为 true 时调用。
-exports.main = async () => {
-  const { OPENID } = cloud.getWXContext();
-  if (!OPENID) throw new Error("请先登录");
-  const { data: profiles } = await users.where({ _openid: OPENID }).limit(1).get();
-  const existing = profiles[0];
+module.exports = async function claimMembership(user) {
+  const { db, openid } = user;
+  if (!openid) throw new Error("请先登录");
+  const existing = await findUser(user);
 
   if (!existing) {
     const now = Date.now();
     const profile = {
-      _openid: OPENID,
+      _openid: openid,
       uid: "",
       contactA: "",
       contactB: "",
@@ -29,7 +24,7 @@ exports.main = async () => {
       membershipExpiresAt: now + MEMBERSHIP_DURATION_MS,
       membershipAdCount: 1,
     };
-    const created = await users.add({ data: profile });
+    const created = await db.collection("users").add({ data: profile });
     return { profile: { ...profile, _id: created._id } };
   }
 

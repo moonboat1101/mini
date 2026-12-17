@@ -3,7 +3,7 @@ import Taro, { useDidShow } from "@tarojs/taro";
 import { useEffect, useMemo, useRef, useState } from "react";
 import SlidingNavigation from "../../components/SlidingNavigation";
 import { usePageShare } from "../../hooks/usePageShare";
-import { wxCloud } from "../../services/cloud";
+import { cloudFunctions, wxCloud } from "../../services/cloud";
 import catalog from "../../constants/genshinCharacters.json";
 import { getCharacterAvatar } from "../../utils/characterAvatars";
 import styles from "./index.module.less";
@@ -79,7 +79,7 @@ export default function GenshinCollection() {
     setLeaderLoading(true);
     try {
       if (!wxCloud) throw new Error("云服务不可用");
-      const response = await wxCloud.callFunction({ name: "shizhi", data: { action: "getLeaderboard" } });
+      const response = await wxCloud.callFunction({ name: cloudFunctions.collection, data: { action: "getLeaderboard" } });
       if (!Array.isArray(response.result?.leaders)) throw new Error("排行榜返回异常");
       storeLeaderboard({ scope, timestamp: Date.now(), data: response.result });
     } catch (e) {
@@ -96,7 +96,7 @@ export default function GenshinCollection() {
     let saveError = "";
     try {
       if (!wxCloud) throw new Error("云服务不可用");
-      const { result } = await wxCloud.callFunction({ name: "shizhi", data: { action: "saveName", name } });
+      const { result } = await wxCloud.callFunction({ name: cloudFunctions.collection, data: { action: "saveName", name } });
       setEditingName(false);
       if (typeof result?.rowName === "string" && leaderboard.leaders.every(row => typeof row.isSelf === "boolean")) {
         const leaders = leaderboard.leaders.map(row => row.isSelf ? { ...row, name: result.rowName } : row);
@@ -160,7 +160,7 @@ export default function GenshinCollection() {
     if (!isShareClaim) Taro.showLoading({ title: loadingTitle, mask: true });
     try {
       if (!wxCloud) throw new Error("云服务不可用");
-      const response = await wxCloud.callFunction({ name: "shizhi", data });
+      const response = await wxCloud.callFunction({ name: cloudFunctions.collection, data });
       const value = response.result;
       if (!value?.state || !value.today) throw new Error("用户信息返回异常");
       setState(value.state); setToday(value.today); setIsAdmin(value.isAdmin === true);

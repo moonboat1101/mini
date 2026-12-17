@@ -1,6 +1,5 @@
 const { date, DAY, start, read, doc, pickId, userScope } = require('../shared/core');
 const { summary, tiers } = require('../shared/growth');
-const { seal, adScope } = require('../shared/tokens');
 const ensureMatch = require('../services/ensureMatch');
 
 function fighter({ id, name, type, battleLevel, avatarKey, battleTags }) {
@@ -27,8 +26,6 @@ module.exports = async ({ db, id, env }) => {
     }),
   ]);
   const { growth, today, report } = personal;
-  const ticket = !growth.adClaimed && process.env.CRICKET_SECRET?.length >= 32
-    ? seal(adScope(id), day) : null;
   return { day, midnight, cutoff: midnight - 600000, isAdmin: growth.isAdmin, scope: userScope({ env, id }),
-    growth, tiers, ticket, match: arena(match), today, report };
+    growth, tiers, match: arena(match), today, report };
 };

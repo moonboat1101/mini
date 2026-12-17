@@ -30,8 +30,8 @@ export function syncCatalog(): Plugin {
         const type = id.startsWith("2") ? "monster" : "character";
         return { id: type + ":" + id, type, sourceId: id, name, avatarKey: type === "monster" ? artwork || name : name };
       });
-      writeCatalog("shizhi", cards);
-      writeCatalog("cricket", fighters);
+      writeCatalog("genshinCollection", cards);
+      writeCatalog("genshinPrediction", fighters);
       console.log(`[catalog] 已同步拾枝和斗蛐蛐卡表，共 ${cards.length} 条`);
     },
   };

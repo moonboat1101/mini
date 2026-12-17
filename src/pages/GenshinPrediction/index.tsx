@@ -25,7 +25,8 @@ export default function GenshinPrediction() {
   const visible = useRef(false);
   const lock = useRef(false);
   const seq = useRef(0);
-  const reward = useRef<{ day: string; ticket: string; scope: string }>();
+  // 已看完广告但领奖失败时，允许同一账号当天直接重试。
+  const reward = useRef<{ day: string; scope: string }>();
   const [retryAd, setRetryAd] = useState(false);
   const scope = useRef("");
   const serverOffset = useRef<number | null>(null);
@@ -228,15 +229,14 @@ export default function GenshinPrediction() {
       if (action === "submitPick") showLoading("提交中");
       if (action === "claimAd") {
         if (!reward.current) {
-          if (!home.ticket) throw new Error("广告暂不可用");
           showLoading("广告加载中");
           try { await watchVideo(hideLoading); }
           finally { hideLoading(); }
-          reward.current = { day: home.day, scope: home.scope, ticket: home.ticket };
+          reward.current = { day: home.day, scope: home.scope };
           setRetryAd(true);
         }
         if (visible.current) showLoading("领取中");
-        params = { ticket: reward.current.ticket, isEnded: true, day: reward.current.day };
+        params = { day: reward.current.day };
         adClaimSent = true;
       }
       if (action === "settleAll") {
@@ -274,8 +274,7 @@ export default function GenshinPrediction() {
       } else if (visible.current && requestId === seq.current && !failure && state?.growth &&
           state.scope === home.scope && state.day === home.day && time < home.midnight) {
         const { growth } = state;
-        latest = { ...home, growth, report, today: state.today ?? home.today,
-          ticket: growth.adClaimed ? null : home.ticket, isAdmin: growth.isAdmin };
+        latest = { ...home, growth, report, today: state.today ?? home.today, isAdmin: growth.isAdmin };
         acceptAccount(state.scope, growth.isAdmin, time);
         if (growth.adClaimed) {
           reward.current = undefined;

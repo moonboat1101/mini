@@ -15,4 +15,10 @@ async function findUser({ db, openid }, legacyId) {
   return null;
 }
 
-module.exports = { findUser };
+// 交换市场和稀有排行共用同一批近 32 天公开资料。
+function publishedFilter(db) {
+  const cutoff = new Date(Date.now() - 32 * 24 * 60 * 60 * 1000).toISOString();
+  return { isPublished: true, updatedAt: db.command.gte(cutoff) };
+}
+
+module.exports = { findUser, publishedFilter };

@@ -1,10 +1,10 @@
 const cloud = require('wx-server-sdk');
 const crypto = require('crypto');
-const getUser = require('./getUser');
-const claim = require('./claim');
-const draw = require('./draw');
-const exchange = require('./exchange');
-const { getLeaderboard, saveName } = require('./leaderboard');
+const getUser = require('./actions/getUser');
+const claim = require('./actions/claim');
+const draw = require('./actions/draw');
+const exchange = require('./actions/exchange');
+const { getLeaderboard, saveName } = require('./actions/leaderboard');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 const db = cloud.database();

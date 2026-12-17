@@ -1,5 +1,5 @@
 import Taro from "@tarojs/taro";
-import { wxCloud } from "./cloud";
+import { cloudFunctions, wxCloud } from "./cloud";
 import type { CardExchangeProfile } from "../pages/GenshinTarot/profileStore";
 import { saveCardExchangeProfile } from "../pages/GenshinTarot/profileStore";
 
@@ -85,7 +85,7 @@ export const getMyCardExchangeProfile = async (): Promise<CloudCardExchangeProfi
   if (profileRequest) return profileRequest;
   if (!wxCloud) return getCachedCardExchangeProfile();
   profileRequest = (async () => {
-    const result = await wxCloud.callFunction({ name: "cardExchangeUser", data: { action: "get" } });
+    const result = await wxCloud.callFunction({ name: cloudFunctions.tarot, data: { action: "getUser" } });
     const profile = (result.result?.profile as CloudCardExchangeProfile | undefined) || null;
     if (profile) cacheCardExchangeProfile(profile);
     else {
@@ -106,7 +106,7 @@ export const saveMyCardExchangeProfile = async (profile: CloudCardExchangeProfil
     cacheCardExchangeProfile(next);
     return next;
   }
-  const result = await wxCloud.callFunction({ name: "cardExchangeUser", data: { action: "save", profile: cleanProfile(next) } });
+  const result = await wxCloud.callFunction({ name: cloudFunctions.tarot, data: { action: "saveUser", profile: cleanProfile(next) } });
   next._id = result.result?._id || next._id;
   cacheCardExchangeProfile(next);
   return next;
@@ -115,7 +115,7 @@ export const saveMyCardExchangeProfile = async (profile: CloudCardExchangeProfil
 export const claimMembershipReward = async (): Promise<CloudCardExchangeProfile> => {
   if (!wxCloud) throw new Error("请在微信小程序中观看广告");
   const result = await wxCloud.callFunction({
-    name: "cardExchangeUser",
+    name: cloudFunctions.tarot,
     data: { action: "claimMembership" },
   });
   if (!result.result?.profile) throw new Error("会员领取失败");
@@ -126,8 +126,8 @@ export const claimMembershipReward = async (): Promise<CloudCardExchangeProfile>
 export const getPublishedCardExchangeProfilesPage = async (page = 0, pageSize = 10, ownedFilterIds: string[] = [], wantedFilterIds: string[] = [], serverFilter: CardExchangeServerFilter = "all"): Promise<CardExchangeProfilePage> => {
   if (!wxCloud) return { profiles: [], hasMore: false };
   const result = await wxCloud.callFunction({
-    name: "cardExchangeMarket",
-    data: { action: "market", page, pageSize, ownedFilterIds, wantedFilterIds, serverFilter },
+    name: cloudFunctions.tarot,
+    data: { action: "getMarket", page, pageSize, ownedFilterIds, wantedFilterIds, serverFilter },
   });
   return {
     profiles: (result.result?.profiles || []) as CloudCardExchangeProfile[],
@@ -138,8 +138,8 @@ export const getPublishedCardExchangeProfilesPage = async (page = 0, pageSize = 
 export const hideCardExchangeProfile = async (targetProfileId: string) => {
   if (!wxCloud) throw new Error("当前环境不支持隐藏资料");
   const result = await wxCloud.callFunction({
-    name: "cardExchangeMarket",
-    data: { action: "hide", targetProfileId },
+    name: cloudFunctions.tarot,
+    data: { action: "hideProfile", targetProfileId },
   });
   if (!result.result?.hidden) throw new Error(result.result?.message || "隐藏失败");
   const mine = getCachedCardExchangeProfile();
@@ -157,7 +157,7 @@ export const getCardRarityRanking = async (): Promise<CardRarityRanking> => {
   }
 
   if (!wxCloud) return { totalProfiles: 0, scores: {} };
-  const result = await wxCloud.callFunction({ name: "cardRarityRanking" });
+  const result = await wxCloud.callFunction({ name: cloudFunctions.tarot, data: { action: "getRarityRanking" } });
   const ranking = {
     totalProfiles: Number(result.result?.totalProfiles) || 0,
     scores: result.result?.scores || {},
@@ -177,7 +177,7 @@ export const getCardRarityRanking = async (): Promise<CardRarityRanking> => {
 /** 仅验证当前微信身份；不申请昵称、头像或其他个人资料。 */
 export const loginCardExchangeUser = async (): Promise<CloudCardExchangeProfile | null> => {
   if (!wxCloud) throw new Error("当前环境不支持云登录");
-  const result = await wxCloud.callFunction({ name: "cardExchangeUser", data: { action: "login" } });
+  const result = await wxCloud.callFunction({ name: cloudFunctions.tarot, data: { action: "login" } });
   if (!result.result?.authenticated) throw new Error("微信身份验证失败");
   const profile = (result.result?.profile as CloudCardExchangeProfile | undefined) || null;
   if (profile) cacheCardExchangeProfile(profile);

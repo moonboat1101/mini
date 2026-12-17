@@ -1,7 +1,7 @@
-const { cardLimit, updateUser } = require('./utils');
+const { cardLimit, updateUser } = require('../shared/utils');
 
 module.exports = function exchange(user, cardId) {
-  const card = require('./catalog.json').find(item => item.id === cardId);
+  const card = require('../catalog.json').find(item => item.id === cardId);
   if (!card) throw new Error('卡牌不存在或已经拥有');
   return updateUser(user, state => {
     if (state.ownedIds.filter(id => id === cardId).length >= cardLimit(card)) {

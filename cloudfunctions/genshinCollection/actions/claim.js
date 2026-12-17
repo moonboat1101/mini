@@ -1,4 +1,4 @@
-const { today, updateUser } = require('./utils');
+const { today, updateUser } = require('../shared/utils');
 
 module.exports = function claim(user, source) {
   if (!['daily', 'ad', 'share'].includes(source)) throw new Error('领取来源无效');

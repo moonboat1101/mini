@@ -1,0 +1,5 @@
+{
+  "triggers": [
+    { "name": "genshinPredictionDaily", "type": "timer", "config": "0 0 0 * * * *" }
+  ]
+}
