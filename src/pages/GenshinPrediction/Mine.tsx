@@ -3,7 +3,6 @@ import { Button, Image, Input, Text, View } from "@tarojs/components";
 import { useRef, useState } from "react";
 import coinIcon from "../../assets/icons/coin.svg";
 import { message, Profile, Rank, signed } from "./api";
-import { Ranking, stamp } from "./ranking";
 import tag from "../GenshinTarot/components/MembershipTag/index.module.less";
 import s from "./index.module.less";
 
@@ -100,19 +99,13 @@ function LeaderRow({ row }: { row: Rank }) {
     </View>
     <View className={s.leaderBalance}>
       <Image className={s.coin} src={coinIcon} mode="aspectFit" />
-      <Text>{row.balance}</Text>
+      <Text>{row.maxBalance}</Text>
     </View>
   </View>;
 }
 
-export function Leaders({ cache }: { cache: Ranking }) {
-  return <View>
-    <View className={s.leaderNotice}>
-      <Text className={s.leaderNoticeIcon}>✦</Text>
-      <Text>数据存在一定延迟 · 更新于 {stamp(cache.at)}</Text>
-    </View>
-    {cache.rows.length ? <View className={s.leaderList}>
-      {cache.rows.map(row => <LeaderRow key={row.rank} row={row} />)}
-    </View> : <View className={s.leaderMessage}>暂无排行数据</View>}
-  </View>;
+export function Leaders({ rows }: { rows: Rank[] }) {
+  return rows.length ? <View className={s.leaderList}>
+    {rows.map(row => <LeaderRow key={row.rank} row={row} />)}
+  </View> : <View className={s.leaderMessage}>暂无排行数据</View>;
 }

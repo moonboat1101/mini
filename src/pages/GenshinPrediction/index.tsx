@@ -2,8 +2,7 @@ import { Button, View } from "@tarojs/components";
 import Taro, { useDidHide, useDidShow, usePullDownRefresh, useRouter } from "@tarojs/taro";
 import { useEffect, useRef, useState } from "react";
 import SlidingNavigation from "../../components/SlidingNavigation";
-import { AccountState, call, Home, message, Profile, signed, toast, watchVideo } from "./api";
-import { cachedRanking, clearRanking, Ranking, saveRanking } from "./ranking";
+import { AccountState, call, Home, message, Profile, Rank, signed, toast, watchVideo } from "./api";
 import Round from "./Round";
 import { Mine, Leaders } from "./Mine";
 import { calendarDays, MineHistory } from "./DailyStatus";
@@ -17,7 +16,7 @@ export default function GenshinPrediction() {
   const [profile, setProfile] = useState<Profile>();
   const [history, setHistory] = useState<MineHistory>();
   const [isAdmin, setIsAdmin] = useState(false);
-  const [ranking, setRanking] = useState<Ranking>();
+  const [ranking, setRanking] = useState<Rank[]>();
   const [deadline, setDeadline] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -70,10 +69,7 @@ export default function GenshinPrediction() {
       setRetryAd(false);
     }
     setIsAdmin(admin);
-    if (!admin) {
-      clearRanking();
-      setRanking(undefined);
-    }
+    if (!admin) setRanking(undefined);
   }
 
   async function fillCalendar(id: number, account: string, initial: MineHistory) {
@@ -94,15 +90,6 @@ export default function GenshinPrediction() {
     if (!visible.current) return;
     stop(current === "round" && lock.current);
     const id = seq.current;
-    if (current === "rank" && isAdmin && serverOffset.current !== null) {
-      const cache = cachedRanking(scope.current, Date.now() + serverOffset.current);
-      if (cache) {
-        setRanking(cache);
-        setError("");
-        setLoading(false);
-        return;
-      }
-    }
     setLoading(true);
     if (more || (current === "round" && !home) || (current === "mine" && !profile) || (current === "rank" && !ranking)) {
       showLoading("正在加载");
@@ -133,15 +120,11 @@ export default function GenshinPrediction() {
       if (current === "rank") {
         const { data, now: time } = await call("listRanking");
         if (id !== seq.current) return;
-        const next = { scope: data.scope || scope.current, at: time, rows: data.rows.slice(0, 10) };
-        if (data.scope) {
-          acceptAccount(data.scope, true, time);
-          saveRanking(next);
-        } else {
-          // 旧云函数未返回账号标识时，仅展示本次结果。
-          setIsAdmin(true);
+        if (data.rows.some(row => !Number.isSafeInteger(row.maxBalance))) {
+          throw new Error("排行榜缺少历史最高竞猜币数据，请更新 genshinPrediction 云函数");
         }
-        setRanking(next);
+        acceptAccount(data.scope || scope.current, true, time);
+        setRanking(data.rows);
         return;
       }
       let response = await call("getHome");
@@ -161,7 +144,6 @@ export default function GenshinPrediction() {
       if (id !== seq.current) return;
       const msg = message(e);
       if (msg === "无排行榜管理权限" || msg === "请重新进入") {
-        clearRanking();
         setIsAdmin(false);
         setRanking(undefined);
         setHome(undefined);
@@ -203,8 +185,6 @@ export default function GenshinPrediction() {
     try {
       showLoading("保存中");
       const { data } = await call("updateDisplayName", { displayName });
-      clearRanking();
-      setRanking(undefined);
       setProfile({ ...profile, name: data.name });
     } finally {
       hideLoading();
@@ -313,7 +293,7 @@ export default function GenshinPrediction() {
       mine={() => navigate("mine")} />}
     {tab === "mine" && profile && history && <Mine key={profile.scope} profile={profile} history={history}
       disabled={disabled} more={more} rename={rename} />}
-    {tab === "rank" && isAdmin && ranking && <Leaders cache={ranking} />}
+    {tab === "rank" && isAdmin && ranking && <Leaders rows={ranking} />}
     <SlidingNavigation key={navigationItems.length}
       className={navigationItems.length === 2 ? `${layout.navigation} ${layout.compactNavigation}` : layout.navigation}
       value={tab} onChange={navigate} items={navigationItems} />

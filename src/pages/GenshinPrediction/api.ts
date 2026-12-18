@@ -19,7 +19,7 @@ export type Home = {
   tiers: Tier[]; match: Arena | null; today: PickRecord | null;
   report: (PickRecord & { day: string; match: Arena }) | null;
 };
-export type Rank = { rank: number; title: string; name: string; balance: number };
+export type Rank = { rank: number; title: string; name: string; maxBalance: number };
 export type Page<T> = { rows: T[]; next: string | null };
 export type AccountState = Pick<Home, "scope" | "day" | "growth"> & { today?: PickRecord };
 type Responses = {
